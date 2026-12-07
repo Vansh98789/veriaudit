@@ -1,0 +1,54 @@
+{
+ "id": "reentrancy__0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 14.47,
+ "tokens": 2683,
+ "findings": [
+  {
+   "title": "Unrestricted Configuration Functions",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "SetMinSum",
+    "SetLogFile",
+    "Initialized"
+   ]
+  },
+  {
+   "title": "Reentrancy in Collect Function",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "Potential DoS via Untrusted LogFile",
+   "severity": "Low",
+   "category": "Denial of Service",
+   "affected_functions": [
+    "Deposit",
+    "Collect",
+    "fallback"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "denial_of_service",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "denial_of_service"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Collect"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "split": "dev",
+ "config": "llm_3k",
+ "model": "openai/gpt-oss-120b",
+ "max_code_chars": 3000,
+ "timestamp": "2026-12-07T05:44:10.722417+00:00",
+ "complete": false,
+ "n": 4,
+ "scored": 4,
+ "errors": 0,
+ "recall": 0.75,
+ "localization": 0.75,
+ "localization_given_detected": 1.0,
+ "precision_lower_bound": 0.5,
+ "unmapped_finding_rate": 0.0,
+ "avg_findings": 1.5,
+ "avg_tokens": 2150,
+ "p50_latency_s": 3.55,
+ "recall_by_category": {
+  "access_control": "3/4"
+ },
+ "false_category_counts": {
+  "reentrancy": 2,
+  "arithmetic": 1
+ }
+}

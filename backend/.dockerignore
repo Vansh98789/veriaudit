@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+logs
+contracts
+results
+evals/.cache
+evals/runs
+rag/data/raw
+*.log

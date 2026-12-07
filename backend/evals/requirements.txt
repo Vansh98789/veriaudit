@@ -1,0 +1,9 @@
+# Minimal set for unit tests and the offline eval gate (no DB, no LLM, no Slither).
+numpy>=1.26
+sentence-transformers>=3.0
+fastapi>=0.110
+pydantic>=2.6
+groq>=0.9
+pytest>=8.0
+httpx>=0.27
+ruff>=0.5

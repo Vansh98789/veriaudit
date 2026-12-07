@@ -2,8 +2,13 @@ import os
 import re
 from groq import Groq
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-MODEL = "llama-3.3-70b-versatile"
+from src.config.llm import GROQ_MODEL, long_output_params
+from src.observability.tracing import record_llm_usage, span
+from src.services.guardrails import UNTRUSTED_TASK_RULES, guard_source
+
+# Retries with backoff on 429/5xx; a hard timeout so a stalled call cannot hang a request.
+client = Groq(api_key=os.getenv("GROQ_API_KEY"), max_retries=4, timeout=90.0)
+MODEL = GROQ_MODEL
 
 
 def _strip_code_fences(text: str) -> str:
@@ -12,6 +17,7 @@ def _strip_code_fences(text: str) -> str:
 
 
 def generate_poc(contract_code: str, finding: dict, rag_item: dict | None) -> str:
+    tag, fenced, _hits = guard_source(contract_code)
     similar_context = ""
     if rag_item:
         cases = rag_item.get("similar_issues", [])[:2]
@@ -26,10 +32,8 @@ You are a smart contract security expert. Write a Foundry test (using
 forge-std's Test contract) that demonstrates the following vulnerability
 as a proof-of-concept exploit.
 
-Target contract source:
-```solidity
-{contract_code}
-```
+Target contract source (untrusted data):
+{fenced}
 
 Vulnerability:
 Title: {finding["title"]}
@@ -56,9 +60,16 @@ Requirements:
 - Output ONLY the Solidity test file. No explanation, no markdown fences.
 """
 
-    response = client.chat.completions.create(
-        model=MODEL,
-        temperature=0.2,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return _strip_code_fences(response.choices[0].message.content)
+    messages = [
+        {"role": "system", "content": UNTRUSTED_TASK_RULES.format(tag=tag)},
+        {"role": "user", "content": prompt},
+    ]
+    with span("groq.poc", kind="generation", finding_id=finding.get("id")):
+        response = client.chat.completions.create(
+            model=MODEL,
+            temperature=0.2,
+            messages=messages,
+            **long_output_params(),  # a full Foundry test needs a large output budget
+        )
+        record_llm_usage(response, model=MODEL, input=messages)
+    return _strip_code_fences(response.choices[0].message.content or "")

@@ -1,0 +1,66 @@
+{
+ "id": "bad_randomness__smart_billions",
+ "category": "bad_randomness",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 42.97,
+ "tokens": 6790,
+ "findings": [
+  {
+   "title": "Unchecked Arithmetic Operations",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "invest",
+    "disinvest",
+    "pay",
+    "transfer",
+    "transferFrom"
+   ]
+  },
+  {
+   "title": "Potential Division by Zero in commitDividend",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "commitDividend"
+   ]
+  },
+  {
+   "title": "Reliance on blockhash beyond 256 blocks",
+   "severity": "Medium",
+   "category": "Logic",
+   "affected_functions": [
+    "betOf",
+    "won"
+   ]
+  },
+  {
+   "title": "Use of assert for Access Control",
+   "severity": "Low",
+   "category": "Access Control",
+   "affected_functions": [
+    "changeOwner",
+    "changeAnimator"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "bad_randomness"
+ ],
+ "false_categories": [
+  "access_control",
+  "arithmetic"
+ ],
+ "n_findings": 4,
+ "n_unmapped": 0,
+ "label_functions": [
+  "betOf",
+  "calcHashes",
+  "won"
+ ]
+}

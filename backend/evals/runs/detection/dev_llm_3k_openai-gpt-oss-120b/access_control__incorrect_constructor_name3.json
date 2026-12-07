@@ -1,0 +1,28 @@
+{
+ "id": "access_control__incorrect_constructor_name3",
+ "category": "access_control",
+ "error": null,
+ "latency_s": 2.74,
+ "tokens": 1825,
+ "findings": [
+  {
+   "title": "Incorrect constructor name allows anyone to become owner",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "Constructor"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Constructor"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "short_addresses__short_address_example",
+ "category": "short_addresses",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 14.99,
+ "tokens": 1307,
+ "findings": [
+  {
+   "title": "Use of tx.origin in constructor",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "MyToken()"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "sendCoin"
+ ]
+}

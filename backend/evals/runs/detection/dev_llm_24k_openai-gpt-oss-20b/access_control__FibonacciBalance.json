@@ -1,0 +1,54 @@
+{
+ "id": "access_control__FibonacciBalance",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 12.45,
+ "tokens": 1863,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability via withdraw",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw()"
+   ]
+  },
+  {
+   "title": "Arithmetic Overflow in Fibonacci Calculation",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "setFibonacci(uint)",
+    "fibonacci(uint)"
+   ]
+  },
+  {
+   "title": "Unrestricted Delegatecall to External Library",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "constructor(address)",
+    "withdraw()",
+    "fallback()"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "arithmetic",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "fallback",
+  "withdraw"
+ ]
+}

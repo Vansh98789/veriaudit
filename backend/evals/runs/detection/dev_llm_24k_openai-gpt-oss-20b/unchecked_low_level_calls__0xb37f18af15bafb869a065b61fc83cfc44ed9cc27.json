@@ -1,0 +1,31 @@
+{
+ "id": "unchecked_low_level_calls__0xb37f18af15bafb869a065b61fc83cfc44ed9cc27",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.23,
+ "tokens": 1393,
+ "findings": [
+  {
+   "title": "Reentrancy and DoS via low\u2011level call in sendMoney",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "sendMoney"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "reentrancy"
+ ],
+ "false_categories": [
+  "reentrancy"
+ ],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "sendMoney"
+ ]
+}

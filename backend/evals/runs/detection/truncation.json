@@ -1,0 +1,38 @@
+{
+ "dev": {
+  "n": 74,
+  "all_labelled_lines_past_cutoff": 13,
+  "ids": [
+   "access_control__parity_wallet_bug_1",
+   "bad_randomness__smart_billions",
+   "unchecked_low_level_calls__0x7d09edb07d23acb532a82be3da5c17d9d85806b4",
+   "unchecked_low_level_calls__king_of_the_ether_throne",
+   "unchecked_low_level_calls__0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf",
+   "unchecked_low_level_calls__etherpot_lotto",
+   "unchecked_low_level_calls__0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2",
+   "unchecked_low_level_calls__0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e",
+   "unchecked_low_level_calls__0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4",
+   "unchecked_low_level_calls__0x7a4349a749e59a5736efb7826ee3496a2dfd5489",
+   "unchecked_low_level_calls__0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37",
+   "unchecked_low_level_calls__0xe09b1ab8111c2729a76f16de96bc86a7af837928",
+   "unchecked_low_level_calls__0x806a6bd219f162442d992bdc4ee6eba1f2c5a707"
+  ],
+  "found_with_full_context": "6/13"
+ },
+ "test": {
+  "n": 69,
+  "all_labelled_lines_past_cutoff": 10,
+  "ids": [
+   "access_control__parity_wallet_bug_2",
+   "arithmetic__BECToken",
+   "bad_randomness__lucky_doubler",
+   "other__open_address_lottery",
+   "reentrancy__spank_chain_payment",
+   "unchecked_low_level_calls__0x19cf8481ea15427a98ba3cdd6d9e14690011ab10",
+   "unchecked_low_level_calls__0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e",
+   "unchecked_low_level_calls__0xd2018bfaa266a9ec0a1a84b061640faa009def76",
+   "unchecked_low_level_calls__0x663e4229142a27f00bafb5d087e1e730648314c3",
+   "unchecked_low_level_calls__0x89c1b3807d4c67df034fffb62f3509561218d30b"
+  ]
+ }
+}

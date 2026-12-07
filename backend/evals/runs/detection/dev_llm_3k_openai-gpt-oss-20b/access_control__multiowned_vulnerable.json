@@ -1,0 +1,18 @@
+{
+ "id": "access_control__multiowned_vulnerable",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 15.51,
+ "tokens": 1759,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "newOwner"
+ ]
+}

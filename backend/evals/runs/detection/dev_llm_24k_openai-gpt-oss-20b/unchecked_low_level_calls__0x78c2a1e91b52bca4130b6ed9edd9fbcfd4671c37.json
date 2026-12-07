@@ -1,0 +1,49 @@
+{
+ "id": "unchecked_low_level_calls__0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 12.54,
+ "tokens": 1820,
+ "findings": [
+  {
+   "title": "Reentrancy in redeem()",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "redeem()"
+   ]
+  },
+  {
+   "title": "Unchecked external call in Command()",
+   "severity": "High",
+   "category": "Unchecked External Call",
+   "affected_functions": [
+    "Command(address,bytes)"
+   ]
+  },
+  {
+   "title": "Hardcoded Owner Address and Lack of Access Control",
+   "severity": "Info",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw()",
+    "fallback()"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "reentrancy"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Command"
+ ]
+}

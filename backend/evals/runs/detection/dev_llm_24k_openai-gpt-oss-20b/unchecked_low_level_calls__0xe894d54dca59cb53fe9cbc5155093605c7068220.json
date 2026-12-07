@@ -1,0 +1,50 @@
+{
+ "id": "unchecked_low_level_calls__0xe894d54dca59cb53fe9cbc5155093605c7068220",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 15.36,
+ "tokens": 1514,
+ "findings": [
+  {
+   "title": "Unrestricted External Transfer Function",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "transfer"
+   ]
+  },
+  {
+   "title": "Low\u2011Level Call Without Return Value Check",
+   "severity": "High",
+   "category": "Safe External Calls",
+   "affected_functions": [
+    "transfer"
+   ]
+  },
+  {
+   "title": "Potential Arithmetic Overflow in Token Amount Calculation",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "transfer"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control",
+  "arithmetic"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "transfer"
+ ]
+}

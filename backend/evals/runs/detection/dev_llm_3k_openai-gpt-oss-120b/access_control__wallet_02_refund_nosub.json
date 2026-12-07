@@ -1,0 +1,47 @@
+{
+ "id": "access_control__wallet_02_refund_nosub",
+ "category": "access_control",
+ "error": null,
+ "latency_s": 5.15,
+ "tokens": 2650,
+ "findings": [
+  {
+   "title": "Reentrancy risk due to state update after external call",
+   "severity": "Low",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Refund function does not reset user balance",
+   "severity": "Medium",
+   "category": "Accounting / Access Control",
+   "affected_functions": [
+    "refund"
+   ]
+  },
+  {
+   "title": "Arithmetic overflow check uses `assert` instead of SafeMath",
+   "severity": "Info",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "deposit"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "reentrancy"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "refund"
+ ]
+}

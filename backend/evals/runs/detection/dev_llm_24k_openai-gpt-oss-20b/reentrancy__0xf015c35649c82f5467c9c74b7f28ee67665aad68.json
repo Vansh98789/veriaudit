@@ -1,0 +1,51 @@
+{
+ "id": "reentrancy__0xf015c35649c82f5467c9c74b7f28ee67665aad68",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 7.51,
+ "tokens": 1853,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in Collect",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "Unchecked External Call in Collect",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "Deprecated var Usage and Lack of Visibility Specifiers",
+   "severity": "Medium",
+   "category": "Code Quality",
+   "affected_functions": [
+    "Put",
+    "Collect",
+    "fallback",
+    "MY_BANK"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "unchecked_low_level_calls"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "Collect"
+ ]
+}

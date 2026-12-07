@@ -1,0 +1,31 @@
+{
+ "id": "access_control__multiowned_vulnerable",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 14.5,
+ "tokens": 1739,
+ "findings": [
+  {
+   "title": "Weak Access Control via owners Mapping",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "newOwner",
+    "deleteOwner",
+    "withdrawAll"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "newOwner"
+ ]
+}

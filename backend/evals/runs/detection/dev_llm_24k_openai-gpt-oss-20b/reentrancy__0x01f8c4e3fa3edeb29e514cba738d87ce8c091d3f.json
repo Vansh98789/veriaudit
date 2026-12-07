@@ -1,0 +1,52 @@
+{
+ "id": "reentrancy__0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 16.44,
+ "tokens": 1835,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in Collect",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "Missing Access Control on Configuration Functions",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "SetMinSum",
+    "SetLogFile",
+    "Initialized"
+   ]
+  },
+  {
+   "title": "Potential Misuse of External LogFile Contract",
+   "severity": "Medium",
+   "category": "External Contract Interaction",
+   "affected_functions": [
+    "Deposit",
+    "Collect",
+    "fallback"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "Collect"
+ ]
+}

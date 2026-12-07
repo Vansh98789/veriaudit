@@ -1,0 +1,60 @@
+{
+ "id": "front_running__odds_and_evens",
+ "category": "front_running",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 12.74,
+ "tokens": 1812,
+ "findings": [
+  {
+   "title": "Unchecked send and potential loss of funds",
+   "severity": "Critical",
+   "category": "Safe Transfer",
+   "affected_functions": [
+    "andTheWinnerIs()",
+    "getProfit()"
+   ]
+  },
+  {
+   "title": "Reentrancy vulnerability in winner payout",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "andTheWinnerIs()",
+    "play()"
+   ]
+  },
+  {
+   "title": "Use of deprecated throw statement",
+   "severity": "High",
+   "category": "Deprecated Syntax",
+   "affected_functions": [
+    "play()",
+    "getProfit()"
+   ]
+  },
+  {
+   "title": "Owner withdrawal without access control checks",
+   "severity": "Info",
+   "category": "Access Control",
+   "affected_functions": [
+    "getProfit()"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "play"
+ ]
+}

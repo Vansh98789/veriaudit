@@ -1,0 +1,57 @@
+{
+ "id": "unchecked_low_level_calls__0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 6.47,
+ "tokens": 2724,
+ "findings": [
+  {
+   "title": "Unprotected public function allows arbitrary ownership change",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "Vault()"
+   ]
+  },
+  {
+   "title": "Modifier onlyOwner silently fails without revert",
+   "severity": "Medium",
+   "category": "Access Control",
+   "affected_functions": [
+    "transferOwner",
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Proxy function uses low-level call without success check",
+   "severity": "Medium",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "proxy"
+   ]
+  },
+  {
+   "title": "Silent failure in withdraw due to missing revert on insufficient balance",
+   "severity": "Low",
+   "category": "Logic",
+   "affected_functions": [
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 4,
+ "n_unmapped": 1,
+ "label_functions": [
+  "proxy"
+ ]
+}

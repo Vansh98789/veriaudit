@@ -1,0 +1,60 @@
+{
+ "id": "unchecked_low_level_calls__0x39cfd754c85023648bf003bea2dd498c5612abfa",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.37,
+ "tokens": 1857,
+ "findings": [
+  {
+   "title": "Shadowed Ownership Variable",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "initTokenBank",
+    "WitdrawTokenToHolder",
+    "WithdrawToHolder"
+   ]
+  },
+  {
+   "title": "Missing Access Control on initTokenBank",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "initTokenBank"
+   ]
+  },
+  {
+   "title": "Reentrancy Vulnerability in WithdrawToHolder",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "WithdrawToHolder"
+   ]
+  },
+  {
+   "title": "Unverified External Token Transfer",
+   "severity": "Info",
+   "category": "External Calls",
+   "affected_functions": [
+    "WithdrawToken"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "WithdrawToHolder",
+  "WithdrawToken"
+ ]
+}

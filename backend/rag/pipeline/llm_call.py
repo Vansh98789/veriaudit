@@ -1,9 +1,13 @@
 import os
 import json
 import re
-from groq import Groq
+from groq import BadRequestError, Groq
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+from src.config.llm import GROQ_MODEL, json_task_params
+from src.observability.tracing import record_llm_usage, span
+
+# Retries with backoff on 429/5xx; a hard timeout so a stalled call cannot hang a request.
+client = Groq(api_key=os.getenv("GROQ_API_KEY"), max_retries=4, timeout=90.0)
 
 
 def llm_call(current_finding: dict, similar_cases: list):
@@ -57,13 +61,25 @@ Return ONLY valid JSON, no markdown fences, no preamble:
 }}
 """
 
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.2,
-    )
-
-    raw = response.choices[0].message.content
+    empty = {
+        "attack_scenario": None,
+        "refined_severity": None,
+        "refined_recommendation": None,
+        "case_relevance": [],
+    }
+    messages = [{"role": "user", "content": prompt}]
+    with span("groq.rag", kind="generation"):
+        try:
+            response = client.chat.completions.create(
+                model=GROQ_MODEL,
+                messages=messages,
+                temperature=0.2,
+                **json_task_params(),
+            )
+        except BadRequestError:
+            return {**empty, "error": "Model output failed JSON validation"}
+        record_llm_usage(response, model=GROQ_MODEL, input=messages)
+    raw = response.choices[0].message.content or ""
 
     # Strip markdown fences if the model adds them anyway
     cleaned = re.sub(r"```json\s*|\s*```", "", raw).strip()
@@ -71,10 +87,4 @@ Return ONLY valid JSON, no markdown fences, no preamble:
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
-        return {
-            "attack_scenario": None,
-            "refined_severity": None,
-            "refined_recommendation": None,
-            "case_relevance": [],
-            "_raw": raw,
-        }
+        return {**empty, "error": "unparseable model output"}

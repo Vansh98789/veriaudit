@@ -1,0 +1,69 @@
+{
+ "id": "access_control__parity_wallet_bug_1",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 33.93,
+ "tokens": 4630,
+ "findings": [
+  {
+   "title": "Unchecked Delegatecall in Fallback Function",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "fallback()"
+   ]
+  },
+  {
+   "title": "Reentrancy Vulnerability in execute()",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "execute(address,uint,bytes)"
+   ]
+  },
+  {
+   "title": "Missing Return Value in confirm()",
+   "severity": "Medium",
+   "category": "Logic",
+   "affected_functions": [
+    "confirm(bytes32)"
+   ]
+  },
+  {
+   "title": "Potential Integer Overflow in underLimit()",
+   "severity": "Low",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "underLimit(uint)"
+   ]
+  },
+  {
+   "title": "No Access Control on initWallet",
+   "severity": "Info",
+   "category": "Access Control",
+   "affected_functions": [
+    "Wallet(address[],uint,uint)"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "arithmetic",
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "n_findings": 4,
+ "n_unmapped": 0,
+ "label_functions": [
+  "fallback",
+  "initWallet"
+ ]
+}

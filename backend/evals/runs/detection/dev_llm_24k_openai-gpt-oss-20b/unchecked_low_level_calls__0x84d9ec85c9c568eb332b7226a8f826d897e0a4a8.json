@@ -1,0 +1,57 @@
+{
+ "id": "unchecked_low_level_calls__0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.56,
+ "tokens": 1865,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in execute",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "execute"
+   ]
+  },
+  {
+   "title": "Missing Access Control on acceptOwnership",
+   "severity": "Medium",
+   "category": "Access Control",
+   "affected_functions": [
+    "acceptOwnership"
+   ]
+  },
+  {
+   "title": "Unused Parameter in writeIndex",
+   "severity": "Low",
+   "category": "Code Quality",
+   "affected_functions": [
+    "writeIndex"
+   ]
+  },
+  {
+   "title": "Missing Return Value Check on Low-Level Call",
+   "severity": "Info",
+   "category": "Best Practices",
+   "affected_functions": [
+    "execute"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "execute"
+ ]
+}

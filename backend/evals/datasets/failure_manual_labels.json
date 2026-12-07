@@ -1,0 +1,8 @@
+{
+  "_note": "Manual root causes for baseline failures with no measured signal. Written after reading each case and its top 5 results.",
+  "dev-005": {"cause": "label-error", "note": "Title says front-running/sandwich; the taxonomy rule for flash-loan matches 'sandwich' first. Rank 1 was a front-running finding, so retrieval was right and the label was wrong."},
+  "dev-025": {"cause": "label-error", "note": "'transferWithPermit' matched signature-replay through the word 'permit'. The finding is about validating 'to'; rank 1 'Validate _to is not empty' is a correct precedent."},
+  "dev-043": {"cause": "label-error", "note": "An inverted comparison bug labelled dos-griefing because the title says 'cannot be claimed'. Retrieved logic bugs are reasonable precedents."},
+  "dev-006": {"cause": "topic-over-mechanism", "note": "Query is front-running of setFees(); all 5 results are about fees but none about front-running. Embedding matched the subject, not the attack."},
+  "dev-029": {"cause": "topic-over-mechanism", "note": "Query is about trust in pool strategies (centralization); results share the word 'pool' but describe unrelated bugs."}
+}

@@ -1,0 +1,18 @@
+{
+ "id": "front_running__FindThisHash",
+ "category": "front_running",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 5.81,
+ "tokens": 1092,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "solve"
+ ]
+}

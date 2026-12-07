@@ -1,0 +1,63 @@
+{
+ "id": "unchecked_low_level_calls__0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 19.02,
+ "tokens": 3720,
+ "findings": [
+  {
+   "title": "Unauthorized modification of extra mapping",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "setExtra"
+   ]
+  },
+  {
+   "title": "Reentrancy risk in fundPuppets",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "fundPuppets"
+   ]
+  },
+  {
+   "title": "Potential DoS via malicious extra contracts",
+   "severity": "Medium",
+   "category": "Denial of Service",
+   "affected_functions": [
+    "fundPuppets",
+    "setExtra"
+   ]
+  },
+  {
+   "title": "SafeMath division by zero",
+   "severity": "Low",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "fundPuppets"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "denial_of_service",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "arithmetic",
+  "denial_of_service",
+  "reentrancy"
+ ],
+ "n_findings": 4,
+ "n_unmapped": 0,
+ "label_functions": [
+  "fallback",
+  "fundPuppets"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "arithmetic__tokensalechallenge",
+ "category": "arithmetic",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 10.97,
+ "tokens": 1123,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "buy",
+  "sell"
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "unchecked_low_level_calls__0xb620cee6b52f96f3c6b253e6eea556aa2d214a99",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 15.9,
+ "tokens": 2426,
+ "findings": [
+  {
+   "title": "Improper Constructor Definition",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "DranMe()"
+   ]
+  },
+  {
+   "title": "Reentrancy in manipulateSecret",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "manipulateSecret()"
+   ]
+  },
+  {
+   "title": "Unchecked External Calls to Targets",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "callFirstTarget()",
+    "callSecondTarget()"
+   ]
+  },
+  {
+   "title": "Unbounded Array Manipulation",
+   "severity": "Medium",
+   "category": "Array Bounds",
+   "affected_functions": [
+    "setSeed()",
+    "addSeed()"
+   ]
+  },
+  {
+   "title": "Insecure Secret Guessing Logic",
+   "severity": "Low",
+   "category": "Logic",
+   "affected_functions": [
+    "guessSeed()"
+   ]
+  },
+  {
+   "title": "Missing Return in checkSecret",
+   "severity": "Low",
+   "category": "Logic",
+   "affected_functions": [
+    "checkSecret()"
+   ]
+  },
+  {
+   "title": "Owner-Only Function winPrize Sends 1 wei",
+   "severity": "Info",
+   "category": "Logic",
+   "affected_functions": [
+    "winPrize()"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "denial_of_service",
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control",
+  "denial_of_service",
+  "reentrancy"
+ ],
+ "n_findings": 6,
+ "n_unmapped": 2,
+ "label_functions": [
+  "callFirstTarget",
+  "callSecondTarget",
+  "winPrize"
+ ]
+}

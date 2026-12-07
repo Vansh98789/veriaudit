@@ -1,0 +1,18 @@
+{
+ "id": "time_manipulation__timed_crowdsale",
+ "category": "time_manipulation",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 9.81,
+ "tokens": 981,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "isSaleFinished"
+ ]
+}

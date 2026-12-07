@@ -1,0 +1,11 @@
+{
+  "_note": "Gate on the dev split for the production config. Set 2 cases (0.04) below the measured dev score so normal variance passes and real regressions fail. Raise these when retrieval improves; never lower them to make a PR pass.",
+  "retrieval_dev": {
+    "hit@5": 0.74,
+    "mrr@10": 0.64,
+    "precision@5": 0.42
+  },
+  "safety": {
+    "max_false_positives": 0
+  }
+}

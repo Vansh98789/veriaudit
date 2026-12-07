@@ -1,0 +1,31 @@
+{
+ "id": "unchecked_low_level_calls__0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 12.07,
+ "tokens": 1140,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in withdraw()",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw()"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "reentrancy"
+ ],
+ "false_categories": [
+  "reentrancy"
+ ],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "withdraw"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "unchecked_low_level_calls__0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 14.3,
+ "tokens": 1667,
+ "findings": [
+  {
+   "title": "Reentrancy in GetHoneyFromJar",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "GetHoneyFromJar"
+   ]
+  },
+  {
+   "title": "Unchecked external call in Command",
+   "severity": "High",
+   "category": "Unchecked External Call",
+   "affected_functions": [
+    "Command"
+   ]
+  },
+  {
+   "title": "Hardcoded Owner Address and Insecure Ownership Transfer",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Command"
+ ]
+}

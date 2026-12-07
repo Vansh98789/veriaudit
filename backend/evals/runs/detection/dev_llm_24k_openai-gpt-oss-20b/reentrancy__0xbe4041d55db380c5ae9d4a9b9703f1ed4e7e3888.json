@@ -1,0 +1,50 @@
+{
+ "id": "reentrancy__0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 21.45,
+ "tokens": 1886,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in Collect",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "State Update Bug in Put Function",
+   "severity": "High",
+   "category": "Logic",
+   "affected_functions": [
+    "Put"
+   ]
+  },
+  {
+   "title": "Missing Initialization and Access Control",
+   "severity": "Medium",
+   "category": "Access Control",
+   "affected_functions": [
+    "SetMinSum",
+    "SetLogFile",
+    "Initialized"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "Collect"
+ ]
+}

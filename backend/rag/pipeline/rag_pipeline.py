@@ -1,6 +1,8 @@
 from rag.pipeline.embedding import embed_text
-from rag.pipeline.similiarity import search_similar
+from rag.pipeline.similarity import search_similar
 from rag.pipeline.llm_call import llm_call
+from rag.pipeline.query import build_finding_query
+from src.observability.tracing import span
 
 
 def _build_rag_result(current_finding, similar_cases, llm_output):
@@ -10,6 +12,7 @@ def _build_rag_result(current_finding, similar_cases, llm_output):
         rel = relevance_map.get(i + 1, {})
         enriched_cases.append(
             {
+                "chunk_id": case.get("chunk_id"),
                 "title": case["title"],
                 "severity": case["severity"],
                 "source": case["source"],
@@ -33,24 +36,31 @@ def _build_rag_result(current_finding, similar_cases, llm_output):
 
 
 def rag_pipeline(report):
-    findings = report["findings"]
+    findings = report.get("findings", [])
 
     final_results = []
 
     for finding in findings:
-        finding_text = f"""
-        Title: {finding["title"]}
-        Category: {finding["category"]}
-        Severity: {finding["severity"]}
-        Description: {finding["description"]}
-        Recommendation: {finding["recommendation"]}
-        """
+        if finding.get("source") == "guardrail":
+            continue  # synthetic guardrail findings have no audit precedent to retrieve
 
-        embedding = embed_text(finding_text)
+        with span("rag.finding", finding_id=finding.get("id")) as s:
+            # Query view "title" was selected by the eval (docs/eval/05-run-and-tune.md).
+            query_text = build_finding_query(finding, view="title") or build_finding_query(finding, view="title_desc")
+            with span("rag.embed"):
+                embedding = embed_text(query_text)
 
-        similar_cases = search_similar(embedding, top_k=5)
+            with span("rag.retrieve", top_k=5):
+                similar_cases = search_similar(embedding, top_k=5, query_text=query_text)
 
-        llm_output = llm_call(current_finding=finding, similar_cases=similar_cases)
+            with span("rag.llm"):
+                llm_output = llm_call(current_finding=finding, similar_cases=similar_cases)
+
+            # Stored on the trace so a thumbs-down can be replayed as an eval case.
+            s.setdefault("attrs", {}).update(
+                finding={k: finding.get(k, "") for k in ("title", "category", "severity", "description", "recommendation")},
+                retrieved=[c.get("chunk_id") for c in similar_cases],
+            )
 
         final_results.append(_build_rag_result(finding, similar_cases, llm_output))
 

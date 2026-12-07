@@ -1,0 +1,52 @@
+{
+ "id": "access_control__FibonacciBalance",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 1.18,
+ "tokens": 1618,
+ "findings": [
+  {
+   "title": "Delegatecall to Untrusted Library",
+   "severity": "Critical",
+   "category": "Delegatecall",
+   "affected_functions": [
+    "withdraw",
+    "fallback()"
+   ]
+  },
+  {
+   "title": "Reentrancy via withdraw",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Unbounded Recursive Fibonacci Calculation",
+   "severity": "Medium",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "setFibonacci",
+    "fibonacci"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "denial_of_service",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "denial_of_service",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "withdraw"
+ ]
+}

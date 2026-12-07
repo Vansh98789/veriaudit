@@ -1,0 +1,2238 @@
+{
+ "split": "test",
+ "timestamp": "20261206T170049Z",
+ "config": {
+  "name": "title_query",
+  "id_mode": "unique",
+  "doc_view": "title_desc",
+  "query_view": "title",
+  "exclude_severities": [
+   "Gas",
+   "QA",
+   ""
+  ],
+  "min_desc_chars": 0,
+  "hybrid": true,
+  "rrf_k": 60
+ },
+ "metrics": {
+  "hit@1": 0.44,
+  "hit@3": 0.6,
+  "hit@5": 0.74,
+  "mrr@10": 0.5534,
+  "precision@5": 0.384,
+  "noise@5": 0.0,
+  "hit@5_ci95": [
+   0.62,
+   0.86
+  ],
+  "mrr@10_ci95": [
+   0.435,
+   0.669
+  ],
+  "n": 50,
+  "cases_without_gold_in_index": 0
+ },
+ "cases": [
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.6,
+   "noise@5": 0.0,
+   "gold_in_index": 139,
+   "id": "test-001",
+   "category": "access-control",
+   "title": "Owner can burn other users token shares",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-12-amun:285",
+     "title": "Owner of the BasketFacet can cause DoS for `exitPool(...)` function",
+     "severity": "High",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2024-04-teller-finance:H-5",
+     "title": "Anyone can steal pool shares from lender group if no-revert-on-failure tokens are used",
+     "severity": "High",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-amphor:H-2",
+     "title": "Calling `requestRedeem` with `_msgSender() != owner` will lead to user's shares being locked in the vault forever",
+     "severity": "High",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-flayer:H-19",
+     "title": "Owner Can Lose The Token After Being Unlocked but Not Withdrawn",
+     "severity": "High",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-unlock:120",
+     "title": "a single user can become owner of multiple token ids",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.6,
+   "noise@5": 0.0,
+   "gold_in_index": 70,
+   "id": "test-002",
+   "category": "arithmetic",
+   "title": "Overflow in the `mint` function of `IndexPool` causes LPs' funds to be stolen",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident-2:84",
+     "title": "Overflow in the `mint` function of `ConcentratedLiquidityPool` causes LPs' funds to be stolen",
+     "severity": "High",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-wildcredit:96",
+     "title": "`IndexPool.mint()` Unchecked arithmetic can overflow that allows stealing of almost all the funds in the pool",
+     "severity": "High",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-wildcredit:95",
+     "title": "IndexPool.INIT_POOL_SUPPLY is too large, which may cause a significant amount of fund loos to the first liquidity provider",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2022-10-illuminate:M-16",
+     "title": "ERC5095.mint function calculates slippage incorrectly",
+     "severity": "Medium",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-axis-finance:H-7",
+     "title": "Overflow in curate() function, results in permanently stuck funds",
+     "severity": "High",
+     "category": "arithmetic"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.25,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 35,
+   "id": "test-003",
+   "category": "centralization-admin",
+   "title": "Unable to claim vesting due to unbounded timelock loop",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-05-andromeda-ado:M-13",
+     "title": "Staked tokens will get stuck after claim",
+     "severity": "Medium",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "sherlock:2023-05-perennial:M-7",
+     "title": "BalancedVault.sol: claim can be impossible due to unsigned integer underflow",
+     "severity": "Medium",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-zap-protocol:M-1",
+     "title": "Vesting contract cannot work with ETH, although it's supposed to.",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:122",
+     "title": "Timelock period may be less than 24 hours because it depends on `block.number` instead of `block.timestamp`",
+     "severity": "Low",
+     "category": "centralization-admin"
+    },
+    {
+     "chunk_id": "sherlock:2024-05-andromeda-ado:M-14",
+     "title": "Lockup of vestings or completion time can be bypassed due to missing check for staked tokens",
+     "severity": "Medium",
+     "category": "access-control"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.25,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 269,
+   "id": "test-004",
+   "category": "dos-griefing",
+   "title": "Party B liquidation can expire, causing the liquidation to be stuck",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-06-symmetrical-update-2:M-2",
+     "title": "Deferred Liquidation can get stuck at step one of the liquidation process if the nonce increment",
+     "severity": "Medium",
+     "category": "signature-replay"
+    },
+    {
+     "chunk_id": "sherlock:2023-03-notional:M-13",
+     "title": "Vault account might not be able to exit after liquidation",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-06-tokemak:H-3",
+     "title": "Liquidations miss delegate call to swapper",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-02-kairos:M-1",
+     "title": "Denial-of-Service in the liquidation flow results in the collateral NTF will be stuck in the contract.",
+     "severity": "Medium",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "sherlock:2024-11-autonomint:H-20",
+     "title": "`borrowing::liquidate()` sends the wrong liquidation index to the destination chain, overwritting liquidation information and getting collateral stuck",
+     "severity": "High",
+     "category": "dos-griefing"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 54,
+   "id": "test-005",
+   "category": "flash-loan",
+   "title": "A part of ETH rewards can be stolen by sandwiching `claimDelayedWithdrawals()`",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-02-tapioca:H-6",
+     "title": "All ETH can be stolen during rebalancing for `mTOFTs` that hold native",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2023-06-tokemak:H-1",
+     "title": "ETH deposited by the user may be stolen.",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:215",
+     "title": "Tokens can be stolen when `depositToken == rewardToken`",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-06-velocimeter:H-6",
+     "title": "If user merges their `veNFT`, they'll lose part of their rewards",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-mellow:98",
+     "title": "`UniV3Vault.sol#collectEarnings()` can be front run",
+     "severity": "High",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 155,
+   "id": "test-006",
+   "category": "front-running-mev",
+   "title": "`initialize` functions can be frontrun",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-11-malt:245",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-floatcapital:116",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-unlock:153",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-amun:185",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-badgerdao:40",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.5,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 112,
+   "id": "test-007",
+   "category": "initialization-upgrade",
+   "title": "initialize maxPercentForWithdraw and maxPercentForDeposit?",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-12-mellow:65",
+     "title": "`maxTokensPerVault` is not used",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-floatcapital:82",
+     "title": "Race-condition risk with initialize functions",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-trader-joe:208",
+     "title": "`LaunchEvent.tokenIncentivesPercent` wrong docs",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:3",
+     "title": "initialize function in basket.sol can be front-run",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2024-05-elfi-protocol:M-20",
+     "title": "The balance.unsettledAmount is missing in the calculations for `getMaxWithdraw` and `isSubAmountAllowed` in UsdPool.sol",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.6,
+   "noise@5": 0.0,
+   "gold_in_index": 185,
+   "id": "test-008",
+   "category": "input-validation",
+   "title": "Sum of validator powers should always be no less than the threshold",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-10-covalent:20",
+     "title": "addValidator(): Validator's commission rate should be checked to not exceed divider",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:173",
+     "title": "Missing sanity/threshold checks on critical contract parameter initializations",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:102",
+     "title": "Validation of weights doesn't check that the sum of the weights add up to 100%",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "sherlock:2023-11-covalent:M-6",
+     "title": "`validatorMaxStake` can be bypassed by using `setValidatorAddress()`",
+     "severity": "Medium",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-floatcapital:65",
+     "title": "Staker.sol: Erroneous Comments",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 181,
+   "id": "test-009",
+   "category": "oracle-price",
+   "title": "Missing permission control in create_oracle and create_pool.",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:9",
+     "title": "missing access control in basket.sol",
+     "severity": "High",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-perennial-v2-update-3:H-5",
+     "title": "Lack of access control in the `MarketFactory.updateExtension()` function.",
+     "severity": "High",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2024-05-andromeda-ado:M-8",
+     "title": "is_permissioned() may underflow",
+     "severity": "Medium",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2023-07-perennial:M-7",
+     "title": "update() wrong privilege control",
+     "severity": "Medium",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-spartan:99",
+     "title": "Unused membership logic",
+     "severity": "Low",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.25,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 126,
+   "id": "test-010",
+   "category": "precision-rounding",
+   "title": "Exchange rates from Compound are assumed with 18 decimals",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-03-notional:M-4",
+     "title": "Compound exchange rate can be manipulated to withdraw more underlying tokens from NotionalV3",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-covalent:57",
+     "title": "`unstake` should update exchange rates first",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-05-yield:68",
+     "title": "Using stale cToken exchange rate",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-06-pooltogether:62",
+     "title": "Input validation on decimals is not sufficient",
+     "severity": "Low",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-sherlock:59",
+     "title": "`usdc` decimals are much lower than `sher` decimals",
+     "severity": "Low",
+     "category": "precision-rounding"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 86,
+   "id": "test-011",
+   "category": "reentrancy",
+   "title": "`CompoundToNotionalV2.notionalCallback` ERC20 return values not checked",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2022-01-livepeer:93",
+     "title": "Incorrect ERC20 interface in L1Escrow.sol",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-yaxis:89",
+     "title": "ERC20.transfer return value is ignored",
+     "severity": "High",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-openleverage:17",
+     "title": "transfer return value of a custom ERC20 is ignored",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-livepeer:15",
+     "title": "transfer return value of a custom ERC20 is ignored",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-livepeer:99",
+     "title": "transfer return value of a general ERC20 is ignored",
+     "severity": "High",
+     "category": "unchecked-call"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 56,
+   "id": "test-012",
+   "category": "signature-replay",
+   "title": "Signature malleability of EVM's ecrecover in verify()",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2022-01-openleverage:226",
+     "title": "Use of ecrecover is susceptible to signature malleability",
+     "severity": "Low",
+     "category": "signature-replay"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-gravitybridge:22",
+     "title": "signatures are malleable",
+     "severity": "Low",
+     "category": "signature-replay"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-gravitybridge:61",
+     "title": "Direct usage of `ecrecover` allows signature malleability",
+     "severity": "Low",
+     "category": "signature-replay"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-realitycards:63",
+     "title": "Direct usage of `ecrecover` allows signature malleability",
+     "severity": "Low",
+     "category": "signature-replay"
+    },
+    {
+     "chunk_id": "code4rena:2021-06-realitycards:66",
+     "title": "Use of ecrecover is susceptible to signature malleability",
+     "severity": "Low",
+     "category": "signature-replay"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.5,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 106,
+   "id": "test-013",
+   "category": "unchecked-call",
+   "title": "`TokenHandler.safeTransferOut` does not work on non-standard compliant tokens like USDT",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-11-yaxis:33",
+     "title": "`Alchemist.sol` does not use safeApprove",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident-2:47",
+     "title": "`TridentNFT.safeTransferFrom` now EIP-721 compliant",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "sherlock:2022-11-dodo:M-1",
+     "title": "Use safeTransferFrom() instead of transferFrom().",
+     "severity": "Medium",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2021-05-yield:34",
+     "title": "`FlashBorrower` uses non-safe ERC20 functions",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2023-12-notional-update-5:M-3",
+     "title": "recover() using the standard transfer may not be able to retrieve some tokens",
+     "severity": "Medium",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.125,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 131,
+   "id": "test-014",
+   "category": "access-control",
+   "title": "Synths can be removed from pools because of missing/permissive access control in Pools.sol",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-08-floatcapital:129",
+     "title": "Possibly not all synths can be withdrawn",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-vader:2",
+     "title": "Minting and burning synths exposes users to unlimited slippage",
+     "severity": "High",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-vader:3",
+     "title": "Redemption value of synths can be manipulated to drain `VaderPool` of all native assets",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-vader:5",
+     "title": "Redemption value of synths can be manipulated to drain `VaderPoolV2` of all native assets in the associated pair",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-vader:147",
+     "title": "`VaderPoolV2` minting synths & fungibles can be frontrun",
+     "severity": "High",
+     "category": "front-running-mev"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.2,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 72,
+   "id": "test-015",
+   "category": "arithmetic",
+   "title": "deployMarket may revert due to integer underflow from missing threshold check",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-04-meebits:34",
+     "title": "Missing zero/threshold check for NFT sale price",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-basedloans:21",
+     "title": "Missing zero/threshold check for maxAssets",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-yaxis:38",
+     "title": "Missing sanity/threshold check on totalDepositCap may cause DoS",
+     "severity": "Low",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-meebits:35",
+     "title": "Missing zero/threshold check for NFT sale duration",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2024-11-autonomint:H-2",
+     "title": "Potential Underflow in `withdrawInterest`",
+     "severity": "High",
+     "category": "arithmetic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 34,
+   "id": "test-016",
+   "category": "centralization-admin",
+   "title": "Wrong TimeLockERC20 event emitted",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-05-nftx:117",
+     "title": "Wrong TimeLockERC20 event emitted",
+     "severity": "High",
+     "category": "centralization-admin"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-unlock:84",
+     "title": "Wrong event parameter emitted at _setKeyManagerOf",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-vader:250",
+     "title": "Events not emitted",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-bootfinance:128",
+     "title": "No event was emitted while setting fees and admin_fees in constructor",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-bootfinance:105",
+     "title": "Incorrect event parameter used in emit",
+     "severity": "Low",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.6,
+   "noise@5": 0.0,
+   "gold_in_index": 261,
+   "id": "test-017",
+   "category": "dos-griefing",
+   "title": "Unbounded Liquidation Iterations Can Lead to Withdrawal DoS",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-05-visorfinance:80",
+     "title": "Unbounded loop in `_removeNft` could lead to a griefing/DOS attack",
+     "severity": "High",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "sherlock:2023-12-notional-update-5:M-4",
+     "title": "Malicious users could block liquidation or perform DOS",
+     "severity": "Medium",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "sherlock:2024-06-leveraged-vaults:M-5",
+     "title": "Protocol could be DOS by transfer error due to lack of code length check",
+     "severity": "Medium",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "sherlock:2023-10-aloe:H-1",
+     "title": "It is possible to frontrun liquidations with self liquidation with high strain value to clear warning and keep unhealthy positions from liquidation",
+     "severity": "High",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-06-symmetrical:M-14",
+     "title": "Imbalanced approach of distributing the liquidation fee within `setSymbolsPrice` function",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 53,
+   "id": "test-018",
+   "category": "flash-loan",
+   "title": "barFee handled incorrectly in flashSwap (or swap)",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-06-tokemak:M-16",
+     "title": "Incorrect amount given as input to `_handleRebalanceIn` when `flashRebalance` is called",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-woofi-swap:M-8",
+     "title": "In the function _handleERC20Received, the fee was incorrectly charged",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-04-teller-finance:M-11",
+     "title": "Incorrect selector in `FlashRolloverLoan_G5::_acceptCommitment()` does not match `SmartCommitmentForwarder::acceptCommitmentWithRecipient()`",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-wildcredit:97",
+     "title": "`HybridPool._updateReserves` Wrong implementation",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2022-10-mover:M-1",
+     "title": "`exchangeFee` can be escaped",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 153,
+   "id": "test-019",
+   "category": "front-running-mev",
+   "title": "Deadline check is not effective, allowing outdated slippage and allow pending transaction to be unexpected executed",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-06-real-wagmi:M-4",
+     "title": "The deposit - withdraw - trade transaction lack of expiration timestamp check (DeadLine check)",
+     "severity": "Medium",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-10-real-wagmi:M-2",
+     "title": "No deadline and slippage check on `takeOverDebt()` can lead to unexpected results",
+     "severity": "Medium",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-04-unitasprotocol:M-3",
+     "title": "No slippage or deadline control for swapping while stability burning",
+     "severity": "Medium",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-05-USSD:H-7",
+     "title": "Not using slippage parameter or deadline while swapping on UniswapV3",
+     "severity": "High",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2022-10-rage-trade:M-4",
+     "title": "WithdrawPeriphery uses incorrect value for MAX_BPS which will allow much higher slippage than intended",
+     "severity": "Medium",
+     "category": "front-running-mev"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.3333333333333333,
+   "precision@5": 0.6,
+   "noise@5": 0.0,
+   "gold_in_index": 114,
+   "id": "test-020",
+   "category": "initialization-upgrade",
+   "title": "Missing zero address check on BondVault constructor",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-11-bootfinance:146",
+     "title": "Missing Zero-check",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:26",
+     "title": "Missing zero Address check",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-elasticswap:57",
+     "title": "Missing zero-address check in constructor",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-meebits:82",
+     "title": "Constructor lack of zero address validation",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-realitycards:61",
+     "title": "add zero address validation in constructor",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.5,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 189,
+   "id": "test-021",
+   "category": "input-validation",
+   "title": "Inconsistent sanity check",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-12-nftx:41",
+     "title": "Inconsistency in fee distribution",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:234",
+     "title": "Sanity checks when the contract parameters are updated",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "sherlock:2024-06-allora:H-5",
+     "title": "Non-deterministic Ranges in Inference Synthesis Causing Inconsistent State Across Nodes",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:173",
+     "title": "Missing sanity/threshold checks on critical contract parameter initializations",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-wildcredit:85",
+     "title": "Critical protocol parameter configuration/changes should have sanity/threshold checks",
+     "severity": "Low",
+     "category": "input-validation"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.2,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 177,
+   "id": "test-022",
+   "category": "oracle-price",
+   "title": "Vader TWAP averages wrong",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-11-vader:50",
+     "title": "USDV and VADER rate can be wrong",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-vader:10",
+     "title": "_VADER_VETHER_CONVERSION_RATE",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-vader:198",
+     "title": "Possibility of reducing the maxSupply of Vader",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-vader:155",
+     "title": "Incorrect initialization causes VADER emission rate of 1 second instead of 1 day in Vader.sol",
+     "severity": "High",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "sherlock:2024-06-velocimeter:M-7",
+     "title": "Incorrect calculation of TWAP in OptionTokenV4.getTimeWeightedAveragePrice() function.",
+     "severity": "Medium",
+     "category": "oracle-price"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.8,
+   "noise@5": 0.0,
+   "gold_in_index": 126,
+   "id": "test-023",
+   "category": "precision-rounding",
+   "title": "Reduce risk of rounding error in _timeRateToBlockRate",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-12-amun:293",
+     "title": "rounding error not in favor of the system",
+     "severity": "Low",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:124",
+     "title": "prevent rounding error",
+     "severity": "Low",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "sherlock:2022-11-dodo:M-2",
+     "title": "Rounding error when call function `dodoMultiswap()` can lead to revert of transaction or fund of user",
+     "severity": "Medium",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-wildcredit:37",
+     "title": "LendingPair: Avoid rounding error in _accrueAccountSupply()",
+     "severity": "Low",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-sherlock:136",
+     "title": "Possible divide-by-zero error in `PoolBase`",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.25,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 88,
+   "id": "test-024",
+   "category": "reentrancy",
+   "title": "ReentrancyGuard for added protection",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-01-uxd:M-1",
+     "title": "`rebalanceLite` should provide a slippage protection",
+     "severity": "Medium",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-02-carapace:H-2",
+     "title": "User can game protection via renewal to get free insurance",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-vader:55",
+     "title": "LPs of VaderPoolV2 can manipulate pool reserves to extract funds from the reserve.",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-pooltogether:3",
+     "title": "ReentrancyGaurd",
+     "severity": "Low",
+     "category": "reentrancy"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-amun:1",
+     "title": "addToken() function should guard against zero address",
+     "severity": "Low",
+     "category": "input-validation"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 58,
+   "id": "test-025",
+   "category": "signature-replay",
+   "title": "Repaying a Loan with Permit in UErc20.sol Wrongly calculates the interest to be paid this Reduce/Increase profits for the protocol as interest calculations are not performed correctly.",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-10-debita:M-13",
+     "title": "Interest paid for non perpetual loan during loan extension is lost when the borrower repays debt",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-01-cooler:H-3",
+     "title": "Fully repaying a loan will result in debt payment being lost",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2022-11-isomorph:M-10",
+     "title": "Vault_Base_ERC20#_updateVirtualPrice calculates interest incorrectly if updated frequently",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2022-08-sentiment:H-6",
+     "title": "`updateState()` should be called in `depositEth()` and `redeemEth()`",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-wildcredit:122",
+     "title": "`LendingPair.liquidateAccount` does not accrue and update cumulativeInterestRate",
+     "severity": "High",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 106,
+   "id": "test-026",
+   "category": "unchecked-call",
+   "title": "Incompatibility With Rebasing/Deflationary/Inflationary tokens",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2022-01-livepeer:72",
+     "title": "Incompatibility With Rebasing/Deflationary/Inflationary tokens",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-vader:145",
+     "title": "Incompatibility With Rebasing/Deflationary/Inflationary tokens",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-yetifinance:167",
+     "title": "Incompatibility With Rebasing/Deflationary/Inflationary tokens",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:252",
+     "title": "Incompatibility With Rebasing/Deflationary/Inflationary tokens",
+     "severity": "Low",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "sherlock:2024-06-boost-aa-wallet:M-5",
+     "title": "The incentive contracts are not compatible with rebasing/deflationary/inflationary tokens",
+     "severity": "Medium",
+     "category": "unchecked-call"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 139,
+   "id": "test-027",
+   "category": "access-control",
+   "title": "`Borrowing::redeemYields` debits `ABOND` from `msg.sender` but redeems to `user` using `ABOND.State` data from `user`",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-04-jojo:M-13",
+     "title": "GeneralRepay#repayJUSD returns excess USDC to `to` address rather than msg.sender",
+     "severity": "Medium",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2023-05-Index:M-2",
+     "title": "Protocol doesn't completely protect itself from `LTV = 0` tokens",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2023-03-sense:M-1",
+     "title": "Refund of protocol fee is being to wrong user",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-02-surge:M-8",
+     "title": "transferFrom uses allowance even if spender == from",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-connext:52",
+     "title": "An attacker can front-run a user\u2019s prepare() tx on sending chain to cause DoS by griefing",
+     "severity": "Low",
+     "category": "front-running-mev"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 71,
+   "id": "test-028",
+   "category": "arithmetic",
+   "title": "Incorrect calculations of borrowingCollateral leads to DoS for positions in the current tick range due to underflow",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-11-autonomint:H-2",
+     "title": "Potential Underflow in `withdrawInterest`",
+     "severity": "High",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident-2:25",
+     "title": "range fee growth underflow",
+     "severity": "High",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-zivoe:M-7",
+     "title": "EMA Data Point From Unlock Is Discarded",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2024-12-numa-audit:M-10",
+     "title": "Precision loss in setMaxSpotOffsetBps function leads to Incorrect Numa Prices",
+     "severity": "Medium",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident-2:1",
+     "title": "Understanding the fee growth mechanism (why nearestTick is unsuitable)",
+     "severity": "High",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 35,
+   "id": "test-029",
+   "category": "centralization-admin",
+   "title": "DAO proposals can be executed by anyone due to vulnerable TimelockController",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-sushimiso:24",
+     "title": "Outdated and Vulnerable `TimelockController.sol` Contract",
+     "severity": "Low",
+     "category": "centralization-admin"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-vader:227",
+     "title": "Proposals can be cancelled",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-vader:15",
+     "title": "Anyone can propose new grants and new address proposal in Dao.sol",
+     "severity": "High",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:235",
+     "title": "Proposals can never get created due to reaching `block.gaslimit`",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-behodler:86",
+     "title": "`LimboDAO.killDAO()` doesn't update the DAO address of `FlanBackstop`, `UniswapHelper`, and `ProposalFactory`",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 267,
+   "id": "test-030",
+   "category": "dos-griefing",
+   "title": "Usage of HSG for existing safe can brick safe",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-11-hats-protocol:H-1",
+     "title": "Detaching HSG when there's non-unregistered owners who no longer own the hat would give them control over the multi-sig",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-livepeer:9",
+     "title": "Use safe math for solidity version <8",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-openleverage:37",
+     "title": "Use safe math for solidity version <8",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-amun:28",
+     "title": "Use safe math for solidity version <8",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-bootfinance:166",
+     "title": "Usage of deprecated safeApprove",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.8,
+   "noise@5": 0.0,
+   "gold_in_index": 54,
+   "id": "test-031",
+   "category": "flash-loan",
+   "title": "Flashloan end result isn't controlled",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-05-nftx:31",
+     "title": "flashLoan does not have a return statement",
+     "severity": "Low",
+     "category": "flash-loan"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-mochi:171",
+     "title": "`MochiVault.flashFee()` May Truncate Result",
+     "severity": "Low",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:114",
+     "title": "flashLoan does not have a return statement",
+     "severity": "Low",
+     "category": "flash-loan"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:221",
+     "title": "Loss of precision causing incorrect flashloan & creator fee calculation",
+     "severity": "Low",
+     "category": "flash-loan"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:66",
+     "title": "Free flashloan for governance",
+     "severity": "Low",
+     "category": "flash-loan"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.8,
+   "noise@5": 0.0,
+   "gold_in_index": 156,
+   "id": "test-032",
+   "category": "front-running-mev",
+   "title": "Relayer txs can be frontrunned",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-bvecvx:22",
+     "title": "Frontrunning distribute functions",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-gravitybridge:33",
+     "title": "Actions can be frontrunned",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-fei:131",
+     "title": "In TRIBERagequit.sol, users can get frontrunned",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-malt:347",
+     "title": "frontrun advance()",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-01-derby:M-7",
+     "title": "`XProvider` forces increased relayer fees when transferring tokens cross-chain",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.5,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 113,
+   "id": "test-033",
+   "category": "initialization-upgrade",
+   "title": "Liquidity Cap is set to MAX at initialization",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-05-elfi-protocol:M-24",
+     "title": "User Collateral Cap Check Issue",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-flayer:H-8",
+     "title": "Liquidity provided when initializing a collection in Locker.sol will be stuck in Uniswap, with no way for the user to recover it",
+     "severity": "High",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-05-yield:41",
+     "title": "Missing checks on debt max/min limits could cause pour to revert",
+     "severity": "Low",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "sherlock:2024-02-rio-network-core-protocol:H-2",
+     "title": "Setting the strategy cap to \"0\" does not update the total shares held or the withdrawal queue",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-arrakis:H-5",
+     "title": "Adding liquidity can be `DoS`ed due to calculation mismatches",
+     "severity": "High",
+     "category": "dos-griefing"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 189,
+   "id": "test-034",
+   "category": "input-validation",
+   "title": "Lack of input validation",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-06-pooltogether:79",
+     "title": "lack of input validation",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-mochi:106",
+     "title": "`FeePoolV0.sol` Lack of input validation",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-maple:45",
+     "title": "Insufficient input validation",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-tally:25",
+     "title": "Insufficient input validation",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-perennial:35",
+     "title": "`Factory.sol#updateController()` Lack of input validation",
+     "severity": "Low",
+     "category": "input-validation"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.8,
+   "noise@5": 0.0,
+   "gold_in_index": 174,
+   "id": "test-035",
+   "category": "oracle-price",
+   "title": "PythOracle:if price.expo is less than 0, wrong prices will be recorded",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-11-vader:171",
+     "title": "TWAPOracle might register with wrong token order",
+     "severity": "High",
+     "category": "oracle-price"
+    },
+    {
+     "chunk_id": "sherlock:2023-02-gmx:M-8",
+     "title": "Insufficient oracle validation",
+     "severity": "Medium",
+     "category": "oracle-price"
+    },
+    {
+     "chunk_id": "sherlock:2023-02-gmx:M-6",
+     "title": "Delayed orders won't use correct prices",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-06-tracer:93",
+     "title": "Wrong price scale for `GasOracle`",
+     "severity": "High",
+     "category": "oracle-price"
+    },
+    {
+     "chunk_id": "sherlock:2023-07-blueberry:M-2",
+     "title": "`getPrice` in `WeightedBPTOracle.sol` uses `totalSupply` for price calculations which can lead to wrong results",
+     "severity": "Medium",
+     "category": "oracle-price"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 127,
+   "id": "test-036",
+   "category": "precision-rounding",
+   "title": "Dust amounts can cause payments to fail, leading to default",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-11-autonomint:M-20",
+     "title": "dust amounts will be removed in OFT tokens",
+     "severity": "Medium",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "sherlock:2023-03-notional:M-19",
+     "title": "Secondary debt dust balances are not truncated",
+     "severity": "Medium",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "sherlock:2023-01-ajna:M-18",
+     "title": "user can drawDebt that is below dust amount",
+     "severity": "Medium",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "sherlock:2023-10-notional:M-2",
+     "title": "reinvestReward() generates dust totalPoolClaim causing vault abnormal",
+     "severity": "Medium",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-defiprotocol:173",
+     "title": "Dust can't be withdrawn",
+     "severity": "Low",
+     "category": "precision-rounding"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.5,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 87,
+   "id": "test-037",
+   "category": "reentrancy",
+   "title": "Anyone can call onERC721Received() function and spam the array \"nfts\"",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-04-splits:M-4",
+     "title": "WalletImpl cannot receive NFTs as intended",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-06-pooltogether:118",
+     "title": "`onERC721Received` not implemented in `PrizePool`",
+     "severity": "Low",
+     "category": "reentrancy"
+    },
+    {
+     "chunk_id": "sherlock:2023-09-Gitcoin:M-16",
+     "title": "Anchor contract is unable to receive NFTs of any kind",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2022-09-harpie:M-1",
+     "title": "Use `safeTransferFrom()` instead of `transferFrom()` for outgoing erc721 transfers",
+     "severity": "Medium",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-flayer:M-9",
+     "title": "It is possible to prevent the execution of the `execute()` function, listing only one NFT.",
+     "severity": "Medium",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.16666666666666666,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 58,
+   "id": "test-038",
+   "category": "signature-replay",
+   "title": "`Converter.convert()` Proofs Can Be Replayed On Other Chains",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-yaxis:60",
+     "title": "onlyEnabledConverter modifier is not used in all functions",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-spartan:133",
+     "title": "Members lose SPARTA tokens in removeLiquiditySingle()",
+     "severity": "High",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-covalent:32",
+     "title": "An explicit Reentrancy issue",
+     "severity": "Low",
+     "category": "reentrancy"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident:124",
+     "title": "The functions `refundETH` and `unwrapWETH` is generalized-front-runnable",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2022-10-illuminate:M-2",
+     "title": "Converter cannot be changed in Redeemer",
+     "severity": "Medium",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.16666666666666666,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 108,
+   "id": "test-039",
+   "category": "unchecked-call",
+   "title": "MixinLockCore: use safeApprove from SafeERC20, and do approve(0) before approve(amount)",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-07-sherlock:51",
+     "title": "Gov.sol: Use SafeERC20.safeApprove in tokenUnload()",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-nested:50",
+     "title": "ExchangeHelpers: in setMaxAllowance, safeApprove shouldn't be used",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-trader-joe:154",
+     "title": "`LaunchEvent.sol`: Use `SafeERC20.safeApprove` in `createPair()`",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:190",
+     "title": "Recognize the risk of using approve",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-sherlock:269",
+     "title": "safeApprove will fail if the current approval is not 0",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 137,
+   "id": "test-040",
+   "category": "access-control",
+   "title": "Napier pool owner can unfairly increase protocol fees on swaps to earn more revenue",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2022-10-illuminate:M-12",
+     "title": "Lending on Swivel: protocol fees not taken when remainder of underlying is swapped in YieldPool",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-flayer:M-4",
+     "title": "Admin can not set the pool fee since it is only set in memory",
+     "severity": "Medium",
+     "category": "centralization-admin"
+    },
+    {
+     "chunk_id": "sherlock:2023-06-real-wagmi:M-2",
+     "title": "The fees are incorrectly updated in the `_deposit` and `_withdraw` functions, which allows the attacker to break the protocol fees",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-03-Y2K:H-3",
+     "title": "`depositFee` can be bypassed via deposit queue",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-woofi-solana-deployment:H-2",
+     "title": "Quote pools are expected to have same base token and quote token but this is not enforced in swaps",
+     "severity": "High",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.6,
+   "noise@5": 0.0,
+   "gold_in_index": 73,
+   "id": "test-041",
+   "category": "arithmetic",
+   "title": "Risk of Overflow in InterestRateModel:borrowRatePerBlock",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident:28",
+     "title": "IndexPool pow overflows when `weightRatio` > 10.",
+     "severity": "High",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-axis-finance:M-7",
+     "title": "Unsafe casting within _purchase function can result in overflow",
+     "severity": "Medium",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "sherlock:2024-03-axis-finance:H-7",
+     "title": "Overflow in curate() function, results in permanently stuck funds",
+     "severity": "High",
+     "category": "arithmetic"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-timeswap:169",
+     "title": "`TimeswapConvenience.sol#borrowGivenDebt()` Attacker can increase `state.y` to an extremely large value with a dust amount of `assetOut`",
+     "severity": "High",
+     "category": "precision-rounding"
+    },
+    {
+     "chunk_id": "sherlock:2023-04-jojo:M-10",
+     "title": "JUSDBank users can bypass individual collateral borrow limits",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 34,
+   "id": "test-042",
+   "category": "centralization-admin",
+   "title": "Admin can not set the pool fee since it is only set in memory",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-12-amun:79",
+     "title": "Incorrect comment in `LibBasketStorage.sol`",
+     "severity": "Low",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-12-dodo-gsp:H-1",
+     "title": "Pool can be drained if there are no LP_FEES",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2023-06-dodo:M-14",
+     "title": "liquidationTarget is not set when removing pool.",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-06-pooltogether:85",
+     "title": "Awarding takes reserve fee several times",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-sublime:138",
+     "title": "Pool direct savingsaccount deposits fail when no strategy set",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.0,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 263,
+   "id": "test-043",
+   "category": "dos-griefing",
+   "title": "Deflationary tokens are not considered in time-locked ERC20 functions",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:177",
+     "title": "Missing support for (preventing) use of deflationary tokens in baskets",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-04-maple:108",
+     "title": "Not ERC20 Compliant",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2022-09-harpie:M-3",
+     "title": "Incompatability with deflationary / fee-on-transfer tokens",
+     "severity": "Medium",
+     "category": "unchecked-call"
+    },
+    {
+     "chunk_id": "sherlock:2022-11-telcoin:M-2",
+     "title": "Unsafe ERC20 methods",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-sushitrident-2:65",
+     "title": "Handle of deflationary tokens",
+     "severity": "Low",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.3333333333333333,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 53,
+   "id": "test-044",
+   "category": "flash-loan",
+   "title": "Flash loans can affect governance voting in DAO.sol",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-06-tokensoft:H-1",
+     "title": "\"Votes\" balance can be increased indefinitely in multiple contracts",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-fairside:6",
+     "title": "Offchain voting can't be renabled in DAO",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-streaming:66",
+     "title": "Free flashloan for governance",
+     "severity": "Low",
+     "category": "flash-loan"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-spartan:105",
+     "title": "Attackers can grief voting by removing votes just before finalization",
+     "severity": "Low",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "code4rena:2021-05-fairside:75",
+     "title": "The variable `fShareRatio` is vulnerable to manipulation by flash minting and burning",
+     "severity": "Low",
+     "category": "accounting-logic"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 1.0,
+   "noise@5": 0.0,
+   "gold_in_index": 156,
+   "id": "test-045",
+   "category": "front-running-mev",
+   "title": "`initialize` functions cam be frontrun",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-10-badgerdao:40",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-notional:59",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-08-floatcapital:116",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-12-amun:185",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-11-malt:245",
+     "title": "`initialize` functions can be frontrun",
+     "severity": "Low",
+     "category": "front-running-mev"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": true,
+   "mrr@10": 0.2,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 112,
+   "id": "test-046",
+   "category": "initialization-upgrade",
+   "title": "Uninitialized vaults/addresses will lead to reverts",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2022-09-notional:M-17",
+     "title": "Did Not Approve To Zero First",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "sherlock:2022-09-notional:H-5",
+     "title": "Settlement slippage is not implemented correctly which may lead to some vaults being impossible to settle",
+     "severity": "High",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-yaxis:32",
+     "title": "Lack of vault address input validation may lead to loss of funds",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "sherlock:2022-10-astaria:M-8",
+     "title": "Incorrect `LienToken.changeInSlope` calculation can lead to vault insolvency",
+     "severity": "Medium",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2022-09-notional:M-16",
+     "title": "Corruptible Upgradability Pattern",
+     "severity": "Medium",
+     "category": "initialization-upgrade"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 0.3333333333333333,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 190,
+   "id": "test-047",
+   "category": "input-validation",
+   "title": "Critical protocol parameter configuration/changes should have sanity/threshold checks",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:173",
+     "title": "Missing sanity/threshold checks on critical contract parameter initializations",
+     "severity": "Low",
+     "category": "initialization-upgrade"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-yaxis:38",
+     "title": "Missing sanity/threshold check on totalDepositCap may cause DoS",
+     "severity": "Low",
+     "category": "dos-griefing"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-defiprotocol:234",
+     "title": "Sanity checks when the contract parameters are updated",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-wildcredit:56",
+     "title": "Lack of input validation",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "sherlock:2024-01-olympus-on-chain-governance:M-4",
+     "title": "High-risk actions aren't all covered by the existing checks",
+     "severity": "Medium",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.4,
+   "noise@5": 0.0,
+   "gold_in_index": 180,
+   "id": "test-048",
+   "category": "oracle-price",
+   "title": "Oracle slippage rate is used for checking primary and secondary ratio",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2023-05-Index:M-5",
+     "title": "Relying solely on oracle base slippage parameters can cause significant loss due to sandwich attacks",
+     "severity": "Medium",
+     "category": "oracle-price"
+    },
+    {
+     "chunk_id": "sherlock:2022-09-notional:M-2",
+     "title": "Price oracle could get a stale price",
+     "severity": "Medium",
+     "category": "oracle-price"
+    },
+    {
+     "chunk_id": "sherlock:2023-03-olympus:H-2",
+     "title": "minTokenAmounts_ is useless in new configuration and doesn't provide any real slippage protection",
+     "severity": "High",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-01-uxd:H-6",
+     "title": "User specified slippage allows frontrunning",
+     "severity": "High",
+     "category": "front-running-mev"
+    },
+    {
+     "chunk_id": "sherlock:2023-10-real-wagmi:H-4",
+     "title": "No slippage protection during repayment due to dynamic slippage params and easily influenced `slot0()`",
+     "severity": "High",
+     "category": "front-running-mev"
+    }
+   ]
+  },
+  {
+   "hit@1": false,
+   "hit@3": false,
+   "hit@5": false,
+   "mrr@10": 0.1111111111111111,
+   "precision@5": 0.0,
+   "noise@5": 0.0,
+   "gold_in_index": 126,
+   "id": "test-049",
+   "category": "precision-rounding",
+   "title": "`customPrecisionMultipliers` would be rounded to zero and break the pool",
+   "retrieved": [
+    {
+     "chunk_id": "code4rena:2021-11-nested:43",
+     "title": "FeeSplitter: totalWeights can be set to 0 by onlyOwner",
+     "severity": "Low",
+     "category": "access-control"
+    },
+    {
+     "chunk_id": "code4rena:2021-07-spartan:232",
+     "title": "Possible divide by zero errors in `Utils`",
+     "severity": "Low",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2022-01-xdefi:140",
+     "title": "Insufficient input validation on `multipliers`",
+     "severity": "Low",
+     "category": "input-validation"
+    },
+    {
+     "chunk_id": "sherlock:2023-04-blueberry:H-7",
+     "title": "WAuraPools will irreversibly break if reward tokens are added to pool after deposit",
+     "severity": "High",
+     "category": "accounting-logic"
+    },
+    {
+     "chunk_id": "sherlock:2022-11-frankendao:M-2",
+     "title": "[Medium-1] Hardcoded `monsterMultiplier` in case of `stakedTimeBonus` disregards the updates done to `monsterMultiplier` through `setMonsterMultiplier()`",
+     "severity": "Medium",
+     "category": "other"
+    }
+   ]
+  },
+  {
+   "hit@1": true,
+   "hit@3": true,
+   "hit@5": true,
+   "mrr@10": 1.0,
+   "precision@5": 0.2,
+   "noise@5": 0.0,
+   "gold_in_index": 89,
+   "id": "test-050",
+   "category": "reentrancy",
+   "title": "A malicious user can bypass limit order trading fees via cross-function re-entrancy",
+   "retrieved": [
+    {
+     "chunk_id": "sherlock:2024-06-leveraged-vaults:H-8",
+     "title": "Malicious users can steal reward tokens via re-entrancy attack",
+     "severity": "High",
+     "category": "reentrancy"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-flayer:H-17",
+     "title": "````UniswapImplementation.beforeSwap()```` is vulnerable to price manipulation attack",
+     "severity": "High",
+     "category": "oracle-price"
+    },
+    {
+     "chunk_id": "code4rena:2021-09-yaxis:133",
+     "title": "No slippage checks can lead to sandwich attacks",
+     "severity": "Low",
+     "category": "flash-loan"
+    },
+    {
+     "chunk_id": "sherlock:2024-08-flayer:M-2",
+     "title": "Malicious user can bypass execution of `CollectionShutdown` function",
+     "severity": "Medium",
+     "category": "other"
+    },
+    {
+     "chunk_id": "code4rena:2021-10-tempus:23",
+     "title": "No `swap` slippage checks",
+     "severity": "Low",
+     "category": "front-running-mev"
+    }
+   ]
+  }
+ ]
+}

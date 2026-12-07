@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Eval embedding cache (large, regenerated). Run results in backend/evals/runs/
+# are tracked on purpose so the test-split log is visible in review.
+backend/evals/.cache/
+
+# Runtime traces and feedback (contain user code excerpts)
+backend/logs/
+
+# Database backups (third-party report text + embeddings)
+backend/db/backups/
+
+# Scratch dirs created by the static-analysis services
+backend/contracts/
+backend/results/

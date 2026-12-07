@@ -1,0 +1,18 @@
+{
+ "id": "bad_randomness__old_blockhash",
+ "category": "bad_randomness",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 21.22,
+ "tokens": 1122,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "settle"
+ ]
+}

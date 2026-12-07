@@ -1,0 +1,19 @@
+{
+ "id": "access_control__parity_wallet_bug_1",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 20.83,
+ "tokens": 1257,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Wallet",
+  "initWallet"
+ ]
+}

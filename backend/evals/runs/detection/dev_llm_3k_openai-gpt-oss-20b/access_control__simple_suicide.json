@@ -1,0 +1,29 @@
+{
+ "id": "access_control__simple_suicide",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 0.91,
+ "tokens": 1188,
+ "findings": [
+  {
+   "title": "Unrestricted Self-Destruct",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "sudicideAnyone()"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "sudicideAnyone"
+ ]
+}

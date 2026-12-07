@@ -1,0 +1,30 @@
+{
+ "id": "access_control__incorrect_constructor_name3",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 0.99,
+ "tokens": 1318,
+ "findings": [
+  {
+   "title": "Misnamed Constructor Prevents Owner Initialization",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "Constructor",
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Constructor"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "unchecked_low_level_calls__0x52d2e0f9b01101a59b38a3d05c80b7618aeed984",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 12.37,
+ "tokens": 1625,
+ "findings": [
+  {
+   "title": "Missing Access Control on Withdrawal Functions",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdrawTokens",
+    "withdrawEther"
+   ]
+  },
+  {
+   "title": "Redundant and Potentially Reentrant External Call in getTokens",
+   "severity": "Medium",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "getTokens"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "getTokens"
+ ]
+}

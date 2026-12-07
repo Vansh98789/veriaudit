@@ -1,0 +1,37 @@
+{
+ "id": "access_control__incorrect_constructor_name3",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 10.39,
+ "tokens": 1346,
+ "findings": [
+  {
+   "title": "Incorrect Constructor Name Prevents Owner Initialization",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "Constructor"
+   ]
+  },
+  {
+   "title": "Owner Address Defaults to Zero, Allowing Unauthorized Withdrawals",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Constructor"
+ ]
+}

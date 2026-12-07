@@ -1,0 +1,1021 @@
+{
+ "n": 50,
+ "failures": 22,
+ "primary_counts": {
+  "index-drop": 14,
+  "stub-docs": 3,
+  "label-error": 3,
+  "topic-over-mechanism": 2
+ },
+ "signal_counts": {
+  "index-drop": 14,
+  "stub-docs": 4,
+  "lexical-miss": 4
+ },
+ "by_category": {
+  "arithmetic": 4,
+  "precision-rounding": 3,
+  "flash-loan": 2,
+  "front-running-mev": 2,
+  "signature-replay": 2,
+  "centralization-admin": 2,
+  "dos-griefing": 2,
+  "reentrancy": 2,
+  "initialization-upgrade": 1,
+  "input-validation": 1,
+  "access-control": 1
+ },
+ "index_coverage": {
+  "deployed": 434,
+  "full": 7304
+ },
+ "cases": [
+  {
+   "id": "dev-001",
+   "pass": true
+  },
+  {
+   "id": "dev-002",
+   "pass": false,
+   "category": "arithmetic",
+   "title": "Attacker can block all votes to a specific pool by triggering an overflow error",
+   "primary": "stub-docs",
+   "manual_note": null,
+   "signals": {
+    "stub-docs": "2/5 retrieved have a description under 80 chars"
+   },
+   "gold_in_deployed_index": 2,
+   "gold_in_full_corpus": 73,
+   "retrieved": [
+    [
+     "Anyone can list anchors / curate tokens",
+     "High",
+     "access-control"
+    ],
+    [
+     "Bidder can cheat auction by placing bid much higher than reserve price",
+     "High",
+     "other"
+    ],
+    [
+     "2022-08-sentiment-judging",
+     "",
+     "other"
+    ],
+    [
+     "Unbounded iteration in `function`",
+     "Low",
+     "other"
+    ],
+    [
+     "Hypervisor.stake does not transfer tokens",
+     "High",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-003",
+   "pass": true
+  },
+  {
+   "id": "dev-004",
+   "pass": true
+  },
+  {
+   "id": "dev-005",
+   "pass": false,
+   "category": "flash-loan",
+   "title": "Minimum amount front running/sandwich attacks",
+   "primary": "label-error",
+   "manual_note": "Title says front-running/sandwich; the taxonomy rule for flash-loan matches 'sandwich' first. Rank 1 was a front-running finding, so retrieval was right and the label was wrong.",
+   "signals": {},
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 54,
+   "retrieved": [
+    [
+     "Collateral tokens that cannot be automatically swapped to the PnL toke",
+     "Medium",
+     "front-running-mev"
+    ],
+    [
+     "purchaseArbitrageTokens 0 amount",
+     "Low",
+     "other"
+    ],
+    [
+     "A malicious early user/attacker can manipulate the LToken's pricePerSh",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Users that have to claim collateral more than once for a time slot, ma",
+     "Medium",
+     "accounting-logic"
+    ],
+    [
+     "2022-08-sentiment-judging",
+     "",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-006",
+   "pass": false,
+   "category": "front-running-mev",
+   "title": "Front-running setFees() could avoid fees",
+   "primary": "topic-over-mechanism",
+   "manual_note": "Query is front-running of setFees(); all 5 results are about fees but none about front-running. Embedding matched the subject, not the attack.",
+   "signals": {},
+   "gold_in_deployed_index": 7,
+   "gold_in_full_corpus": 155,
+   "retrieved": [
+    [
+     "`MochiVault.flashFee()` May Truncate Result",
+     "Low",
+     "precision-rounding"
+    ],
+    [
+     "`handleFees` reverts if supply is zero",
+     "Low",
+     "accounting-logic"
+    ],
+    [
+     "Zero fees",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Unpaid funding fees from wrong calculation are going to be substracted",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "block timestamp manipulation can cause fees change",
+     "Low",
+     "accounting-logic"
+    ]
+   ]
+  },
+  {
+   "id": "dev-007",
+   "pass": true
+  },
+  {
+   "id": "dev-008",
+   "pass": true
+  },
+  {
+   "id": "dev-009",
+   "pass": true
+  },
+  {
+   "id": "dev-010",
+   "pass": false,
+   "category": "precision-rounding",
+   "title": "Wrong decimal precision resulted in the price being inflated",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 126,
+   "retrieved": [
+    [
+     "`ChainlinkOracle.sol#getPrice()` The price will be wrong when the toke",
+     "High",
+     "oracle-price"
+    ],
+    [
+     "CTokenOracle.sol#getCErc20Price contains critical math error",
+     "High",
+     "oracle-price"
+    ],
+    [
+     "`ERC4626Oracle` Price will be wrong when the ERC4626's `decimals` is d",
+     "High",
+     "oracle-price"
+    ],
+    [
+     "Wrong `calcAsymmetricShare` calculation",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Wrong liquidity units calculation",
+     "High",
+     "accounting-logic"
+    ]
+   ]
+  },
+  {
+   "id": "dev-011",
+   "pass": true
+  },
+  {
+   "id": "dev-012",
+   "pass": false,
+   "category": "signature-replay",
+   "title": "Deferred Liquidation can get stuck at step one of the liquidation process if the nonce increment",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "2 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 58,
+   "retrieved": [
+    [
+     "AccountManager: Liquidations not possible when transfer fails",
+     "Medium",
+     "accounting-logic"
+    ],
+    [
+     "Payments and liquidations of multiple liens will revert and can be exp",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Users Can Drain Funds From MarginSwap By Making Undercollateralized Bo",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Tokens received from Curve's `remove_liquidity()` should be added to t",
+     "High",
+     "other"
+    ],
+    [
+     "liquidationAccountant can be claimed at any time",
+     "High",
+     "accounting-logic"
+    ]
+   ]
+  },
+  {
+   "id": "dev-013",
+   "pass": true
+  },
+  {
+   "id": "dev-014",
+   "pass": true
+  },
+  {
+   "id": "dev-015",
+   "pass": false,
+   "category": "arithmetic",
+   "title": "Underflow in `FSD.burn` breaks withdrawals and could allow stealing reserve",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed",
+    "lexical-miss": "BM25 finds a same-category doc in its top 5"
+   },
+   "gold_in_deployed_index": 2,
+   "gold_in_full_corpus": 72,
+   "retrieved": [
+    [
+     "Payments and liquidations of multiple liens will revert and can be exp",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Missing `fromToken != toToken` check in `MarginRouter.crossSwapExactTo",
+     "High",
+     "other"
+    ],
+    [
+     "Synths can be burned from pools because of missing/permissive access c",
+     "High",
+     "access-control"
+    ],
+    [
+     "Lack of access control in PublicVault.sol#transferWithdrawReserve let ",
+     "High",
+     "access-control"
+    ],
+    [
+     "Bidder can cheat auction by placing bid much higher than reserve price",
+     "High",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-016",
+   "pass": false,
+   "category": "centralization-admin",
+   "title": "Difficult for the project to be decentralized if the Watsons share one address.",
+   "primary": "stub-docs",
+   "manual_note": null,
+   "signals": {
+    "stub-docs": "2/5 retrieved have a description under 80 chars"
+   },
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 34,
+   "retrieved": [
+    [
+     "Vote weight can be manipulated",
+     "Low",
+     "other"
+    ],
+    [
+     "2022-08-sentiment-judging",
+     "",
+     "other"
+    ],
+    [
+     "A malicious early user/attacker can manipulate the LToken's pricePerSh",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Unprotected slippage tolerance can lead to user/protocol loss of funds",
+     "Medium",
+     "front-running-mev"
+    ],
+    [
+     "Unnecessary `transferOwnership` funciton call in `MplRewards.sol` and ",
+     "Low",
+     "oracle-price"
+    ]
+   ]
+  },
+  {
+   "id": "dev-017",
+   "pass": false,
+   "category": "dos-griefing",
+   "title": "Wrong parameter when retrieving causes a complete DoS of the protocol",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "2 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 12,
+   "gold_in_full_corpus": 271,
+   "retrieved": [
+    [
+     "Lack of access control in PublicVault.sol#transferWithdrawReserve let ",
+     "High",
+     "access-control"
+    ],
+    [
+     "Unhandled return value of transfer in transferOut() of Pools.sol",
+     "High",
+     "unchecked-call"
+    ],
+    [
+     "Unhandled return value of transferFrom in moveTokenToPools() of Router",
+     "High",
+     "unchecked-call"
+    ],
+    [
+     "Inline unnecessary function can make the code simpler and save some ga",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "`PoolTemplate:redeem()::_insurance`'s data location should be `memory`",
+     "Gas",
+     "gas-optimization"
+    ]
+   ]
+  },
+  {
+   "id": "dev-018",
+   "pass": true
+  },
+  {
+   "id": "dev-019",
+   "pass": true
+  },
+  {
+   "id": "dev-020",
+   "pass": false,
+   "category": "initialization-upgrade",
+   "title": "The `Market.migrate()` function has no effect and does not migrate `PositionStorageGlobal` to the new storage layout, breaking the migration assumption.",
+   "primary": "stub-docs",
+   "manual_note": null,
+   "signals": {
+    "stub-docs": "2/5 retrieved have a description under 80 chars"
+   },
+   "gold_in_deployed_index": 12,
+   "gold_in_full_corpus": 114,
+   "retrieved": [
+    [
+     "There is no market enabled validation in Swap and CreateAdl activities",
+     "Medium",
+     "input-validation"
+    ],
+    [
+     "Balances of rebasing tokens aren't properly tracked",
+     "Medium",
+     "unchecked-call"
+    ],
+    [
+     "`refreshCompSpeedsInternal` should only update `isComped`",
+     "Low",
+     "other"
+    ],
+    [
+     "Unhandled return value of transferFrom in moveTokenToPools() of Router",
+     "High",
+     "unchecked-call"
+    ],
+    [
+     "UniV2Adapter#getExecutionData doesn't properly handle native ETH swaps",
+     "Medium",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-021",
+   "pass": true
+  },
+  {
+   "id": "dev-022",
+   "pass": true
+  },
+  {
+   "id": "dev-023",
+   "pass": false,
+   "category": "precision-rounding",
+   "title": "depositTokens need to have a decimals() function",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "3 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 123,
+   "retrieved": [
+    [
+     "Not ERC20 Compliant",
+     "Low",
+     "other"
+    ],
+    [
+     "`ChainlinkOracle.sol#getPrice()` The price will be wrong when the toke",
+     "High",
+     "oracle-price"
+    ],
+    [
+     "Cache decimals",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "purchaseArbitrageTokens 0 amount",
+     "Low",
+     "other"
+    ],
+    [
+     "Tokens received from Curve's `remove_liquidity()` should be added to t",
+     "High",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-024",
+   "pass": false,
+   "category": "reentrancy",
+   "title": "Drain of funds by reentrancy in OpenLevV1.addMarket",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 6,
+   "gold_in_full_corpus": 88,
+   "retrieved": [
+    [
+     "Lack of access control in PublicVault.sol#transferWithdrawReserve let ",
+     "High",
+     "access-control"
+    ],
+    [
+     "Balances of rebasing tokens aren't properly tracked",
+     "Medium",
+     "unchecked-call"
+    ],
+    [
+     "Users Can Drain Funds From MarginSwap By Making Undercollateralized Bo",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Tokens received from Curve's `remove_liquidity()` should be added to t",
+     "High",
+     "other"
+    ],
+    [
+     "Creating an order of type MarketIncrease opens an attack vector where ",
+     "High",
+     "oracle-price"
+    ]
+   ]
+  },
+  {
+   "id": "dev-025",
+   "pass": false,
+   "category": "signature-replay",
+   "title": "Validation of 'to' in transferAndCall and transferWithPermit",
+   "primary": "label-error",
+   "manual_note": "'transferWithPermit' matched signature-replay through the word 'permit'. The finding is about validating 'to'; rank 1 'Validate _to is not empty' is a correct precedent.",
+   "signals": {},
+   "gold_in_deployed_index": 3,
+   "gold_in_full_corpus": 57,
+   "retrieved": [
+    [
+     "Validate _to is not empty",
+     "Low",
+     "input-validation"
+    ],
+    [
+     "function initTranche should check that the share parameter is > 0",
+     "Low",
+     "accounting-logic"
+    ],
+    [
+     "Fee on transfer conditions",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "Usage of `address.transfer`",
+     "Low",
+     "other"
+    ],
+    [
+     "modifyInvestor does not need to check if _investor is not empty",
+     "Gas",
+     "gas-optimization"
+    ]
+   ]
+  },
+  {
+   "id": "dev-026",
+   "pass": true
+  },
+  {
+   "id": "dev-027",
+   "pass": true
+  },
+  {
+   "id": "dev-028",
+   "pass": false,
+   "category": "arithmetic",
+   "title": "Unsafe downcasting arithmetic operation in UserManager related contract and in UToken.sol",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "4 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 2,
+   "gold_in_full_corpus": 73,
+   "retrieved": [
+    [
+     "`AuctionBurnReserveSkew.getPegDeltaFrequency()` Wrong implementation c",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "CTokenOracle.sol#getCErc20Price contains critical math error",
+     "High",
+     "oracle-price"
+    ],
+    [
+     "`getAdjustedLongAndShortTokenAmounts()` Incorrectly Calculates Amounts",
+     "Medium",
+     "accounting-logic"
+    ],
+    [
+     "A malicious early user/attacker can manipulate the LToken's pricePerSh",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "CarefulMath / safe math not allways used",
+     "Low",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-029",
+   "pass": false,
+   "category": "centralization-admin",
+   "title": "PoolStrategy.sol: Consider minimising trust with implemented strategies",
+   "primary": "topic-over-mechanism",
+   "manual_note": "Query is about trust in pool strategies (centralization); results share the word 'pool' but describe unrelated bugs.",
+   "signals": {},
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 34,
+   "retrieved": [
+    [
+     "MPL reward claims of balancer pools can be exploited",
+     "Low",
+     "accounting-logic"
+    ],
+    [
+     "Lack of access control in PublicVault.sol#transferWithdrawReserve let ",
+     "High",
+     "access-control"
+    ],
+    [
+     "Unhandled return value of transfer in transferOut() of Pools.sol",
+     "High",
+     "unchecked-call"
+    ],
+    [
+     "`updateState()` should be called in `depositEth()` and `redeemEth()`",
+     "High",
+     "other"
+    ],
+    [
+     "Missing `fromToken != toToken` check in `MarginRouter.crossSwapExactTo",
+     "High",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-030",
+   "pass": true
+  },
+  {
+   "id": "dev-031",
+   "pass": true
+  },
+  {
+   "id": "dev-032",
+   "pass": false,
+   "category": "front-running-mev",
+   "title": "`initialize` functions can be frontrun",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "5 relevant doc(s) in full-corpus top 5 were never indexed",
+    "lexical-miss": "BM25 finds a same-category doc in its top 5"
+   },
+   "gold_in_deployed_index": 8,
+   "gold_in_full_corpus": 157,
+   "retrieved": [
+    [
+     "Set functions to external.",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "Function purgeDeployer() should be declared external in BondVault.sol",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "flashProof is not effective at the start",
+     "Low",
+     "other"
+    ],
+    [
+     "Contracts `NFTXDeferEligibility` and `NFTXUniqueEligibility` lack non-",
+     "Low",
+     "initialization-upgrade"
+    ],
+    [
+     "Contract `StakingTokenProvider` lacks a non-zero address check during ",
+     "Low",
+     "initialization-upgrade"
+    ]
+   ]
+  },
+  {
+   "id": "dev-033",
+   "pass": true
+  },
+  {
+   "id": "dev-034",
+   "pass": false,
+   "category": "input-validation",
+   "title": "Array out-of-bounds error in `Auction`",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "3 relevant doc(s) in full-corpus top 5 were never indexed",
+    "stub-docs": "3/5 retrieved have a description under 80 chars",
+    "lexical-miss": "BM25 finds a same-category doc in its top 5"
+   },
+   "gold_in_deployed_index": 14,
+   "gold_in_full_corpus": 187,
+   "retrieved": [
+    [
+     "Unbounded iteration in `function`",
+     "Low",
+     "other"
+    ],
+    [
+     "Unbounded loops",
+     "Low",
+     "dos-griefing"
+    ],
+    [
+     "delisting bond assets does not remove from array",
+     "Low",
+     "other"
+    ],
+    [
+     "`AuctionBurnReserveSkew.getPegDeltaFrequency()` Wrong implementation c",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "AuctionEschapeHatch.sol#exitEarly updates state of the auction wrongly",
+     "High",
+     "accounting-logic"
+    ]
+   ]
+  },
+  {
+   "id": "dev-035",
+   "pass": true
+  },
+  {
+   "id": "dev-036",
+   "pass": false,
+   "category": "precision-rounding",
+   "title": "`usdc` decimals are much lower than `sher` decimals",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "3 relevant doc(s) in full-corpus top 5 were never indexed",
+    "lexical-miss": "BM25 finds a same-category doc in its top 5"
+   },
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 127,
+   "retrieved": [
+    [
+     "`ChainlinkOracle.sol#getPrice()` The price will be wrong when the toke",
+     "High",
+     "oracle-price"
+    ],
+    [
+     "4 Synths can be minted with fake base token",
+     "High",
+     "other"
+    ],
+    [
+     "purchaseArbitrageTokens 0 amount",
+     "Low",
+     "other"
+    ],
+    [
+     "Chainlink Price oracle always assumes 8 decimals",
+     "Low",
+     "oracle-price"
+    ],
+    [
+     "`ERC4626Oracle` Price will be wrong when the ERC4626's `decimals` is d",
+     "High",
+     "oracle-price"
+    ]
+   ]
+  },
+  {
+   "id": "dev-037",
+   "pass": true
+  },
+  {
+   "id": "dev-038",
+   "pass": true
+  },
+  {
+   "id": "dev-039",
+   "pass": true
+  },
+  {
+   "id": "dev-040",
+   "pass": false,
+   "category": "access-control",
+   "title": "Missing timelock for critical contract setters of privileged roles",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 19,
+   "gold_in_full_corpus": 137,
+   "retrieved": [
+    [
+     "Missing timelocks for critical protocol parameter setters by owner",
+     "Low",
+     "centralization-admin"
+    ],
+    [
+     "Add a timelock to `Parameters:setFeeRate`",
+     "Low",
+     "centralization-admin"
+    ],
+    [
+     "Trying to use timestamps with blocknumbers",
+     "High",
+     "other"
+    ],
+    [
+     "Owner or approved users could not transfer time-locked NFTs using `tra",
+     "Low",
+     "dos-griefing"
+    ],
+    [
+     "Missing revert keyword",
+     "Medium",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-041",
+   "pass": false,
+   "category": "arithmetic",
+   "title": "Missing use of DSMath functions may lead to underflows/overflows",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 2,
+   "gold_in_full_corpus": 72,
+   "retrieved": [
+    [
+     "calculations of upgradedAmount is not overflow protected",
+     "Low",
+     "initialization-upgrade"
+    ],
+    [
+     "CarefulMath / safe math not allways used",
+     "Low",
+     "other"
+    ],
+    [
+     "Numerous Gas Optimizations",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "Gas Optimization: Remove Overflow Check in Vether.sol Since Solidity 0",
+     "Gas",
+     "gas-optimization"
+    ],
+    [
+     "mint and burn of PolygonERC20Wrapper",
+     "Low",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "dev-042",
+   "pass": true
+  },
+  {
+   "id": "dev-043",
+   "pass": false,
+   "category": "dos-griefing",
+   "title": "Collateral cannot be claimed due to inverted comparison condition",
+   "primary": "label-error",
+   "manual_note": "An inverted comparison bug labelled dos-griefing because the title says 'cannot be claimed'. Retrieved logic bugs are reasonable precedents.",
+   "signals": {},
+   "gold_in_deployed_index": 10,
+   "gold_in_full_corpus": 271,
+   "retrieved": [
+    [
+     "Auction.claimArbitrage: if calculated claimable amount is too big, the",
+     "Low",
+     "other"
+    ],
+    [
+     "liquidationAccountant can be claimed at any time",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Payments and liquidations of multiple liens will revert and can be exp",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Can register a non-allowed collateral as collateral",
+     "Medium",
+     "accounting-logic"
+    ],
+    [
+     "A malicious early user/attacker can manipulate the LToken's pricePerSh",
+     "High",
+     "accounting-logic"
+    ]
+   ]
+  },
+  {
+   "id": "dev-044",
+   "pass": false,
+   "category": "flash-loan",
+   "title": "flashFeeFactor is uninitialized at declaration leading to zero-fee flash loans enabled by default",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 4,
+   "gold_in_full_corpus": 54,
+   "retrieved": [
+    [
+     "Uninitialized variable leads to zero-fees for first transfer in Vader.",
+     "Low",
+     "initialization-upgrade"
+    ],
+    [
+     "flashProof is not effective at the start",
+     "Low",
+     "other"
+    ],
+    [
+     "`MochiVault.flashFee()` May Truncate Result",
+     "Low",
+     "precision-rounding"
+    ],
+    [
+     "Flash attack mitigation does not work as intended in USDV.sol",
+     "High",
+     "other"
+    ],
+    [
+     "Directly calculate fee in flash loan",
+     "Gas",
+     "gas-optimization"
+    ]
+   ]
+  },
+  {
+   "id": "dev-045",
+   "pass": true
+  },
+  {
+   "id": "dev-046",
+   "pass": true
+  },
+  {
+   "id": "dev-047",
+   "pass": true
+  },
+  {
+   "id": "dev-048",
+   "pass": true
+  },
+  {
+   "id": "dev-049",
+   "pass": true
+  },
+  {
+   "id": "dev-050",
+   "pass": false,
+   "category": "reentrancy",
+   "title": "SwapperCallbackValidation doesn't do anything, opens up users to having contracts drained",
+   "primary": "index-drop",
+   "manual_note": null,
+   "signals": {
+    "index-drop": "1 relevant doc(s) in full-corpus top 5 were never indexed"
+   },
+   "gold_in_deployed_index": 6,
+   "gold_in_full_corpus": 89,
+   "retrieved": [
+    [
+     "Missing `fromToken != toToken` check in `MarginRouter.crossSwapExactTo",
+     "High",
+     "other"
+    ],
+    [
+     "Swap token can be traded as fake base token",
+     "High",
+     "other"
+    ],
+    [
+     "Payments and liquidations of multiple liens will revert and can be exp",
+     "High",
+     "accounting-logic"
+    ],
+    [
+     "Oracles are vulnerable to cross-chain replay attacks",
+     "Medium",
+     "signature-replay"
+    ],
+    [
+     "Funds in the pool could be stolen by exploiting `flashSwap` in `Hybrid",
+     "High",
+     "flash-loan"
+    ]
+   ]
+  }
+ ]
+}

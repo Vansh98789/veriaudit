@@ -1,0 +1,49 @@
+{
+ "id": "unchecked_low_level_calls__0x7a4349a749e59a5736efb7826ee3496a2dfd5489",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.48,
+ "tokens": 1712,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in GetFreebie",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "GetFreebie"
+   ]
+  },
+  {
+   "title": "Owner Transfer Vulnerability in withdraw",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Arbitrary Code Execution via Command",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "Command"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Command"
+ ]
+}

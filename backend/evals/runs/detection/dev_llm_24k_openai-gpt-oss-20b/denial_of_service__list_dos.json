@@ -1,0 +1,55 @@
+{
+ "id": "denial_of_service__list_dos",
+ "category": "denial_of_service",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 18.49,
+ "tokens": 2424,
+ "findings": [
+  {
+   "title": "Unchecked External Calls (Send)",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "lendGovernmentMoney",
+    "fallback",
+    "constructor"
+   ]
+  },
+  {
+   "title": "Missing Access Control on Sensitive Functions",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "investInTheSystem",
+    "inheritToNextGeneration",
+    "lendGovernmentMoney"
+   ]
+  },
+  {
+   "title": "Arithmetic Overflow in Credit Calculations",
+   "severity": "Medium",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "lendGovernmentMoney"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control",
+  "arithmetic",
+  "unchecked_low_level_calls"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "lendGovernmentMoney"
+ ]
+}

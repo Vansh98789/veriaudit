@@ -1,0 +1,18 @@
+{
+ "id": "denial_of_service__dos_simple",
+ "category": "denial_of_service",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 6.82,
+ "tokens": 1041,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "ifillArray"
+ ]
+}

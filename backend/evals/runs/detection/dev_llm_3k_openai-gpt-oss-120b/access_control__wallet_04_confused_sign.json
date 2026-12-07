@@ -1,0 +1,40 @@
+{
+ "id": "access_control__wallet_04_confused_sign",
+ "category": "access_control",
+ "error": null,
+ "latency_s": 3.55,
+ "tokens": 2371,
+ "findings": [
+  {
+   "title": "Incorrect withdrawal condition causing balance underflow",
+   "severity": "Critical",
+   "category": "Logic",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "State update after external call (potential reentrancy pattern)",
+   "severity": "Medium",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "arithmetic",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "arithmetic",
+  "reentrancy"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "withdraw"
+ ]
+}

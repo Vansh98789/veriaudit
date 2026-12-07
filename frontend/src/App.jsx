@@ -11,10 +11,22 @@ import {
   ShieldCheck,
   Sparkles,
   TestTube2,
+  ThumbsDown,
+  ThumbsUp,
   Wrench,
 } from "lucide-react"
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000"
+// Optional. Anything in a Vite env var ships in the browser bundle, so this is
+// only suitable for private deployments (see backend/src/security.py).
+const API_KEY = import.meta.env.VITE_API_KEY || ""
+
+const FEEDBACK_REASONS = [
+  ["irrelevant_precedent", "Similar cases are not relevant"],
+  ["wrong_severity", "Severity is wrong"],
+  ["false_positive", "Not a real vulnerability"],
+  ["other", "Something else"],
+]
 
 const SAMPLE_CONTRACT = `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -71,17 +83,38 @@ function App() {
   }, [pocs, selectedFinding])
 
   async function postJson(path, payload) {
+    const headers = { "Content-Type": "application/json" }
+    if (API_KEY) headers["X-API-Key"] = API_KEY
     const response = await fetch(`${API_URL}${path}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify(payload),
     })
 
     if (!response.ok) {
-      throw new Error(`Request failed with ${response.status}`)
+      let detail = ""
+      try {
+        const body = await response.json()
+        detail = body.error || (typeof body.detail === "string" ? body.detail : "")
+      } catch {
+        detail = ""
+      }
+      if (response.status === 429) {
+        const wait = response.headers.get("Retry-After")
+        throw new Error(`Rate limit reached. Try again in ${wait || "a few"} seconds.`)
+      }
+      if (response.status === 401) throw new Error("The API key is missing or invalid.")
+      if (response.status === 422) throw new Error(detail || "The contract was rejected (empty or too large).")
+      throw new Error(detail || `Request failed with ${response.status}`)
     }
 
     return response.json()
+  }
+
+  async function sendFeedback(findingId, rating, reason = "other", comment = "") {
+    const traceId = audit?.trace_id
+    if (!traceId) throw new Error("This audit has no trace id, so feedback cannot be linked.")
+    await postJson("/feedback", { trace_id: traceId, finding_id: findingId, rating, reason, comment })
   }
 
   async function runAudit() {
@@ -182,6 +215,7 @@ function App() {
               selectedId={selectedId}
               setSelectedId={setSelectedId}
               loading={loading}
+              onFeedback={sendFeedback}
             />
           </section>
         ) : (
@@ -302,6 +336,7 @@ function AuditPanel({
   selectedId,
   setSelectedId,
   loading,
+  onFeedback,
 }) {
   if (!audit) {
     return (
@@ -373,9 +408,26 @@ function AuditPanel({
               </h2>
             </div>
             {selectedFinding && (
-              <SeverityBadge severity={selectedFinding.severity} large />
+              <div className="flex flex-col items-end gap-3">
+                <SeverityBadge severity={selectedFinding.severity} large />
+                <FeedbackBar
+                  key={`${audit.trace_id}-${selectedFinding.id}`}
+                  findingId={selectedFinding.id}
+                  onFeedback={onFeedback}
+                />
+              </div>
             )}
           </div>
+          {audit.report?.guardrail?.injection_detected && (
+            <div className="mt-4 flex items-start gap-3 rounded border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-800">
+              <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+              <span>
+                This contract contains text that tries to instruct an AI auditor
+                (lines {[...new Set(audit.report.guardrail.indicators.map((i) => i.line))].join(", ")}).
+                Treat it as hostile and review it manually.
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="max-h-[700px] overflow-auto p-6">
@@ -415,6 +467,97 @@ function AuditPanel({
         </div>
       </section>
     </section>
+  )
+}
+
+function FeedbackBar({ findingId, onFeedback }) {
+  const [state, setState] = useState("idle") // idle | choosing | sending | sent | error
+  const [rating, setRating] = useState(null)
+  const [reason, setReason] = useState(FEEDBACK_REASONS[0][0])
+  const [comment, setComment] = useState("")
+  const [message, setMessage] = useState("")
+
+  async function submit(value, why = "other", note = "") {
+    setState("sending")
+    try {
+      await onFeedback(findingId, value, why, note)
+      setRating(value)
+      setState("sent")
+    } catch (err) {
+      setMessage(err.message || "Could not send feedback")
+      setState("error")
+    }
+  }
+
+  if (state === "sent") {
+    return (
+      <p className="text-xs text-zinc-500">
+        {rating === "up" ? "Thanks, marked as helpful." : "Thanks. This finding will be reviewed as a test case."}
+      </p>
+    )
+  }
+
+  if (state === "choosing") {
+    return (
+      <div className="w-72 space-y-2 rounded border border-zinc-200 bg-zinc-50 p-3 text-left">
+        <label className="block text-xs font-medium text-zinc-600" htmlFor={`reason-${findingId}`}>
+          What was wrong?
+        </label>
+        <select
+          id={`reason-${findingId}`}
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+          className="w-full rounded border border-zinc-300 bg-white px-2 py-1 text-sm"
+        >
+          {FEEDBACK_REASONS.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <textarea
+          value={comment}
+          onChange={(e) => setComment(e.target.value.slice(0, 1000))}
+          placeholder="Optional details"
+          rows={2}
+          className="w-full rounded border border-zinc-300 bg-white px-2 py-1 text-sm"
+        />
+        <div className="flex justify-end gap-2">
+          <button onClick={() => setState("idle")} className="px-2 py-1 text-xs text-zinc-600">
+            Cancel
+          </button>
+          <button
+            onClick={() => submit("down", reason, comment)}
+            className="rounded bg-zinc-900 px-3 py-1 text-xs font-medium text-white"
+          >
+            Send
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex items-center gap-2 text-xs text-zinc-500">
+      <span>Was this finding useful?</span>
+      <button
+        aria-label="Helpful"
+        disabled={state === "sending"}
+        onClick={() => submit("up")}
+        className="rounded border border-zinc-200 p-1.5 hover:bg-emerald-50 hover:text-emerald-700"
+      >
+        <ThumbsUp size={14} />
+      </button>
+      <button
+        aria-label="Not helpful"
+        disabled={state === "sending"}
+        onClick={() => setState("choosing")}
+        className="rounded border border-zinc-200 p-1.5 hover:bg-red-50 hover:text-red-700"
+      >
+        <ThumbsDown size={14} />
+      </button>
+      {state === "error" && <span className="text-red-700">{message}</span>}
+    </div>
   )
 }
 

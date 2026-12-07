@@ -1,0 +1,85 @@
+{
+ "id": "access_control__rubixi",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 17.23,
+ "tokens": 2886,
+ "findings": [
+  {
+   "title": "Missing Constructor",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "DynamicPyramid"
+   ]
+  },
+  {
+   "title": "Reentrancy via .send",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "addPayout",
+    "collectAllFees",
+    "collectFeesInEther",
+    "collectPercentOfFees"
+   ]
+  },
+  {
+   "title": "Arithmetic Overflows",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "init",
+    "addPayout",
+    "collectFeesInEther",
+    "collectPercentOfFees"
+   ]
+  },
+  {
+   "title": "Off\u2011by\u2011One in participantDetails",
+   "severity": "Medium",
+   "category": "Logic",
+   "affected_functions": [
+    "participantDetails"
+   ]
+  },
+  {
+   "title": "No Fallback Payable",
+   "severity": "Low",
+   "category": "Functionality",
+   "affected_functions": [
+    "function()"
+   ]
+  },
+  {
+   "title": "Missing Events",
+   "severity": "Info",
+   "category": "Code Quality",
+   "affected_functions": [
+    "collectAllFees",
+    "collectFeesInEther",
+    "collectPercentOfFees",
+    "changeOwner",
+    "changeMultiplier",
+    "changeFeePercentage"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "arithmetic",
+  "reentrancy"
+ ],
+ "n_findings": 5,
+ "n_unmapped": 2,
+ "label_functions": [
+  "DynamicPyramid"
+ ]
+}

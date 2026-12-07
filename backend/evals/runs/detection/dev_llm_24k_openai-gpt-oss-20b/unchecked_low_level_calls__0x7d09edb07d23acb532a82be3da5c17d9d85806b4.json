@@ -1,0 +1,61 @@
+{
+ "id": "unchecked_low_level_calls__0x7d09edb07d23acb532a82be3da5c17d9d85806b4",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 17.19,
+ "tokens": 3324,
+ "findings": [
+  {
+   "title": "Unchecked External Calls to Whale",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "donateToWhale",
+    "loseWager"
+   ]
+  },
+  {
+   "title": "Reentrancy Risk in Donation and Loss Functions",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "donateToWhale",
+    "loseWager"
+   ]
+  },
+  {
+   "title": "Potential Loss of Funds to Zero Address",
+   "severity": "Medium",
+   "category": "Address Validation",
+   "affected_functions": [
+    "constructor",
+    "donateToWhale",
+    "loseWager"
+   ]
+  },
+  {
+   "title": "Lack of Return Value Checks on ERC20 Transfer",
+   "severity": "Low",
+   "category": "External Call",
+   "affected_functions": [
+    "transferAnyERC20Token"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "reentrancy"
+ ],
+ "n_findings": 4,
+ "n_unmapped": 1,
+ "label_functions": [
+  "donateToWhale",
+  "loseWager"
+ ]
+}

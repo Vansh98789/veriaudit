@@ -1,0 +1,47 @@
+{
+ "id": "unchecked_low_level_calls__0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 10.58,
+ "tokens": 1917,
+ "findings": [
+  {
+   "title": "Hard\u2011coded Owner Backdoor",
+   "severity": "Critical",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw()"
+   ]
+  },
+  {
+   "title": "Ineffective Freebie Mechanism",
+   "severity": "High",
+   "category": "Logic",
+   "affected_functions": [
+    "GetFreebie()"
+   ]
+  },
+  {
+   "title": "Unrestricted Owner\u2011Only Command",
+   "severity": "Medium",
+   "category": "Access Control",
+   "affected_functions": [
+    "Command(address,bytes)"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "Command"
+ ]
+}

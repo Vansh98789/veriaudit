@@ -1,0 +1,51 @@
+{
+ "id": "bad_randomness__lottery",
+ "category": "bad_randomness",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.28,
+ "tokens": 1795,
+ "findings": [
+  {
+   "title": "Non\u2011payable betting function",
+   "severity": "High",
+   "category": "Payable",
+   "affected_functions": [
+    "makeBet"
+   ]
+  },
+  {
+   "title": "Deprecated throw statements",
+   "severity": "Medium",
+   "category": "Deprecated",
+   "affected_functions": [
+    "Lottery",
+    "fallback",
+    "makeBet",
+    "getBets",
+    "destroy"
+   ]
+  },
+  {
+   "title": "Missing visibility specifiers",
+   "severity": "Low",
+   "category": "Visibility",
+   "affected_functions": [
+    "Lottery",
+    "fallback",
+    "makeBet",
+    "getBets",
+    "destroy"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 3,
+ "n_unmapped": 3,
+ "label_functions": [
+  "makeBet"
+ ]
+}

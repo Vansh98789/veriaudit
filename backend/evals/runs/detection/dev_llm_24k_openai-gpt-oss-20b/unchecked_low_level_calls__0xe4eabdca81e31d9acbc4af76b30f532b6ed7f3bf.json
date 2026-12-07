@@ -1,0 +1,49 @@
+{
+ "id": "unchecked_low_level_calls__0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.38,
+ "tokens": 1657,
+ "findings": [
+  {
+   "title": "Reentrancy in GetFreebie",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "GetFreebie"
+   ]
+  },
+  {
+   "title": "Unprotected External Call in Command",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "Command"
+   ]
+  },
+  {
+   "title": "Hardcoded Owner Assignment and Lack of Access Control",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Command"
+ ]
+}

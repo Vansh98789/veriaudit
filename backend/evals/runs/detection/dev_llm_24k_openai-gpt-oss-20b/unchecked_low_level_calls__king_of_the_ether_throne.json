@@ -1,0 +1,52 @@
+{
+ "id": "unchecked_low_level_calls__king_of_the_ether_throne",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 25.5,
+ "tokens": 2431,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in claimThrone",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "claimThrone"
+   ]
+  },
+  {
+   "title": "Unchecked External Calls and Potential Denial of Service",
+   "severity": "High",
+   "category": "External Calls",
+   "affected_functions": [
+    "claimThrone",
+    "sweepCommission"
+   ]
+  },
+  {
+   "title": "Arithmetic Overflow Risk in Solidity 0.4.0",
+   "severity": "Medium",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "claimThrone"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "arithmetic",
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "arithmetic",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "claimThrone",
+  "sweepCommission"
+ ]
+}

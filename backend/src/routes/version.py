@@ -2,12 +2,15 @@ import json
 import os
 
 from fastapi import APIRouter
-from groq import Groq
+from groq import BadRequestError, Groq
 
-from src.services.audit_service import run_full_audit
+from src.config.llm import GROQ_MODEL, json_task_params
+from src.observability.tracing import record_llm_usage, span
 from src.schemas.audit_schema import VesrionRequest
+from src.services.audit_service import run_full_audit
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+# Retries with backoff on 429/5xx; a hard timeout so a stalled call cannot hang a request.
+client = Groq(api_key=os.getenv("GROQ_API_KEY"), max_retries=4, timeout=90.0)
 
 router = APIRouter()
 
@@ -46,11 +49,8 @@ def compare_version(codes: VesrionRequest):
     summary1 = _summarize(report1)
     summary2 = _summarize(report2)
 
-    result = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        response_format={"type": "json_object"},
-        temperature=0.2,
-        messages=[
+    # Inputs are the two guarded audit summaries, not raw source.
+    messages = [
             {
                 "role": "system",
                 "content": (
@@ -76,15 +76,25 @@ Return ONLY valid JSON in this exact structure:
 }}
 """,
             },
-        ],
-    )
-
-    content = result.choices[0].message.content
+        ]
+    content = ""
+    with span("groq.version", kind="generation"):
+        try:
+            result = client.chat.completions.create(
+                model=GROQ_MODEL,
+                temperature=0.2,
+                messages=messages,
+                **json_task_params(),
+            )
+            record_llm_usage(result, model=GROQ_MODEL, input=messages)
+            content = result.choices[0].message.content or ""
+        except BadRequestError:
+            content = ""
 
     try:
         comparison = json.loads(content)
     except json.JSONDecodeError:
-        comparison = {"better_version": None, "reason": [], "_raw": content}
+        comparison = {"better_version": None, "reason": [], "error": "unparseable model output"}
 
     return {
         "success": True,

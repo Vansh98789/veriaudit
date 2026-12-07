@@ -1,0 +1,37 @@
+{
+ "id": "access_control__multiowned_vulnerable",
+ "category": "access_control",
+ "error": null,
+ "latency_s": 3.22,
+ "tokens": 2211,
+ "findings": [
+  {
+   "title": "Unauthorized owner addition via newOwner",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "newOwner"
+   ]
+  },
+  {
+   "title": "Missing events for ownership changes",
+   "severity": "Info",
+   "category": "Best Practices",
+   "affected_functions": [
+    "newOwner",
+    "deleteOwner"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "newOwner"
+ ]
+}

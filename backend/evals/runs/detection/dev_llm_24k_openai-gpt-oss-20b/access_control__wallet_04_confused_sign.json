@@ -1,0 +1,48 @@
+{
+ "id": "access_control__wallet_04_confused_sign",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 10.54,
+ "tokens": 1465,
+ "findings": [
+  {
+   "title": "Incorrect Balance Check in withdraw",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Unsafe Transfer in migrateTo",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "migrateTo"
+   ]
+  },
+  {
+   "title": "Unnecessary assert in deposit",
+   "severity": "Low",
+   "category": "Logic",
+   "affected_functions": [
+    "deposit"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "arithmetic"
+ ],
+ "false_categories": [
+  "arithmetic"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "withdraw"
+ ]
+}

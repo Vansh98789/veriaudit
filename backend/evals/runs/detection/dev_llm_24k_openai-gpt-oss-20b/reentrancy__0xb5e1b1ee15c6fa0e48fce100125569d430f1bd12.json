@@ -1,0 +1,52 @@
+{
+ "id": "reentrancy__0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 12.05,
+ "tokens": 3253,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in CashOut",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "CashOut"
+   ]
+  },
+  {
+   "title": "Potential Integer Overflow in Deposit",
+   "severity": "Medium",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "Deposit"
+   ]
+  },
+  {
+   "title": "Missing Input Validation and Access Checks",
+   "severity": "Low",
+   "category": "Access Control",
+   "affected_functions": [
+    "Deposit",
+    "CashOut",
+    "AddMessage"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "arithmetic"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "CashOut"
+ ]
+}

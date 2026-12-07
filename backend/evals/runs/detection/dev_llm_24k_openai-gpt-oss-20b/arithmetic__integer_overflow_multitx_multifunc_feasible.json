@@ -1,0 +1,40 @@
+{
+ "id": "arithmetic__integer_overflow_multitx_multifunc_feasible",
+ "category": "arithmetic",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 9.31,
+ "tokens": 1455,
+ "findings": [
+  {
+   "title": "Unsigned Integer Underflow in run()",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "run"
+   ]
+  },
+  {
+   "title": "Missing Access Control on init()",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "init"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "run"
+ ]
+}

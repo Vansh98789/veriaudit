@@ -1,0 +1,48 @@
+{
+ "id": "arithmetic__integer_overflow_1",
+ "category": "arithmetic",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 7.28,
+ "tokens": 1384,
+ "findings": [
+  {
+   "title": "Arithmetic Overflow in sellerBalance",
+   "severity": "Critical",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "add"
+   ]
+  },
+  {
+   "title": "Missing Return Statement in add Function",
+   "severity": "High",
+   "category": "Logic",
+   "affected_functions": [
+    "add"
+   ]
+  },
+  {
+   "title": "Implicit Public Visibility of add Function",
+   "severity": "Medium",
+   "category": "Access Control",
+   "affected_functions": [
+    "add"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "arithmetic"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "add"
+ ]
+}

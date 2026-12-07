@@ -1,0 +1,31 @@
+{
+ "id": "denial_of_service__auction",
+ "category": "denial_of_service",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 16.73,
+ "tokens": 1558,
+ "findings": [
+  {
+   "title": "Denial of Service via send to previous frontrunner",
+   "severity": "High",
+   "category": "Denial of Service",
+   "affected_functions": [
+    "bid()"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "front_running"
+ ],
+ "false_categories": [
+  "front_running"
+ ],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "bid"
+ ]
+}

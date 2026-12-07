@@ -1,0 +1,40 @@
+{
+ "id": "reentrancy__0x93c32845fae42c83a70e5f06214c8433665c2ab5",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 15.58,
+ "tokens": 1837,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in Collect",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "Unchecked External Call to msg.sender",
+   "severity": "Medium",
+   "category": "Unchecked External Call",
+   "affected_functions": [
+    "Collect"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "unchecked_low_level_calls"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Collect"
+ ]
+}

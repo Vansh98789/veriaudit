@@ -1,0 +1,52 @@
+{
+ "id": "reentrancy__0x4e73b32ed6c35f570686b89848e5f39f20ecc106",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 6.34,
+ "tokens": 1772,
+ "findings": [
+  {
+   "title": "Unchecked External Call in Collect",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  },
+  {
+   "title": "Missing Access Control on Configuration Functions",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "SetMinSum",
+    "SetLogFile",
+    "Initialized"
+   ]
+  },
+  {
+   "title": "Potential Reentrancy via LogFile AddMessage",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "Collect"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "reentrancy",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control",
+  "unchecked_low_level_calls"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Collect"
+ ]
+}

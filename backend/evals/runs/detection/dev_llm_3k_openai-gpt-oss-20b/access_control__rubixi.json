@@ -1,0 +1,18 @@
+{
+ "id": "access_control__rubixi",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 11.91,
+ "tokens": 1244,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "DynamicPyramid"
+ ]
+}

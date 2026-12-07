@@ -18,6 +18,8 @@ def generate_pocs(
     for finding in report["findings"]:
         if finding["severity"] not in POC_SEVERITIES:
             continue
+        if finding.get("source") == "guardrail":
+            continue  # injection alert, not an exploitable contract bug
 
         rag_item = rag_by_id.get(finding["id"])
 

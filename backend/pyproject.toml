@@ -1,13 +1,15 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-requires-python = ">=3.14"
+description = "AI smart contract auditor: static analysis + LLM triage + RAG over past audit findings"
+readme = "../README.md"
+requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "fastapi>=0.136.3",
+    "google-genai>=3.0.0",
     "groq>=1.4.0",
+    "langfuse>=5.3.0",
     "lxml>=6.1.1",
     "psycopg[binary]>=3.3.4",
     "pydantic>=2.13.4",
@@ -19,6 +21,17 @@ dependencies = [
     "solidity-parser>=0.1.1",
     "uvicorn>=0.49.0",
 ]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+# Line length is enforced by `ruff format`; long regex literals are left intact.
+ignore = ["E501", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [dependency-groups]
 dev = [

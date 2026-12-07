@@ -1,0 +1,57 @@
+{
+ "id": "time_manipulation__ether_lotto",
+ "category": "time_manipulation",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 8.64,
+ "tokens": 1728,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in play()",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "play()"
+   ]
+  },
+  {
+   "title": "Insecure Randomness Source",
+   "severity": "Medium",
+   "category": "Randomness",
+   "affected_functions": [
+    "play()"
+   ]
+  },
+  {
+   "title": "Use of assert for Input Validation",
+   "severity": "Medium",
+   "category": "Input Validation",
+   "affected_functions": [
+    "play()"
+   ]
+  },
+  {
+   "title": "Deprecated sha3 Function",
+   "severity": "Low",
+   "category": "Deprecated",
+   "affected_functions": [
+    "play()"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "bad_randomness",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "bad_randomness",
+  "reentrancy"
+ ],
+ "n_findings": 4,
+ "n_unmapped": 2,
+ "label_functions": [
+  "play"
+ ]
+}

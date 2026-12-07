@@ -1,0 +1,51 @@
+{
+ "id": "time_manipulation__governmental_survey",
+ "category": "time_manipulation",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 13.43,
+ "tokens": 1803,
+ "findings": [
+  {
+   "title": "Unrestricted resetInvestment Access",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "resetInvestment()"
+   ]
+  },
+  {
+   "title": "Reentrancy via send in resetInvestment",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "resetInvestment()"
+   ]
+  },
+  {
+   "title": "Deprecated Solidity Syntax and Lack of Safe Transfer",
+   "severity": "Medium",
+   "category": "Compiler",
+   "affected_functions": [
+    "Governmental()",
+    "invest()",
+    "resetInvestment()"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "invest"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "arithmetic__integer_overflow_add",
+ "category": "arithmetic",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 7.85,
+ "tokens": 1115,
+ "findings": [
+  {
+   "title": "Integer Overflow in count",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "run(uint256)"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "arithmetic"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "run"
+ ]
+}

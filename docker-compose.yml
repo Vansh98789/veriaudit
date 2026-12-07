@@ -1,0 +1,54 @@
+# Local stack: Postgres + pgvector, the API, and the UI.
+#
+#   docker compose up -d --build
+#   docker compose run --rm backend python rag/embeddings/embed_and_store.py   # load the 7,304 findings (first time)
+#   open http://localhost:5173
+#
+# Secrets come from backend/.env (GROQ_API_KEY, optional GEMINI/LANGFUSE keys).
+# DATABASE_URL from that file is overridden to use the local db service.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: veriaudit
+      POSTGRES_PASSWORD: veriaudit
+      POSTGRES_DB: veriaudit
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veriaudit -d veriaudit"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://veriaudit:veriaudit@db:5432/veriaudit
+      VERIAUDIT_CORS_ORIGINS: http://localhost:5173
+      VERIAUDIT_ENV: docker
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - backend-logs:/app/logs
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:
+  backend-logs:

@@ -21,16 +21,23 @@ def run_slither(contract_code: str):
 
     try:
 
-        subprocess.run(
-            [
-                "slither",
-                str(contract_path),
-                "--json",
-                str(json_path)
-            ],
-            capture_output=True,
-            text=True
-        )
+        try:
+            subprocess.run(
+                [
+                    "slither",
+                    str(contract_path),
+                    "--json",
+                    str(json_path)
+                ],
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+        except FileNotFoundError:
+            # Slither not installed: continue the audit without it instead of failing the request.
+            return {"error": "slither not installed"}
+        except subprocess.TimeoutExpired:
+            return {"error": "slither timed out"}
 
         if json_path.exists():
 

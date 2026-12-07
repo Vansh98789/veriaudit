@@ -1,0 +1,39 @@
+{
+ "id": "other__name_registrar",
+ "category": "other",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 9.27,
+ "tokens": 1416,
+ "findings": [
+  {
+   "title": "Logic flaw: require after state changes",
+   "severity": "High",
+   "category": "Logic",
+   "affected_functions": [
+    "register"
+   ]
+  },
+  {
+   "title": "Missing access control for state modification",
+   "severity": "Medium",
+   "category": "Access Control",
+   "affected_functions": [
+    "register"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 1,
+ "label_functions": [
+  "register"
+ ]
+}

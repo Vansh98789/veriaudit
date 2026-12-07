@@ -1,0 +1,37 @@
+{
+ "id": "reentrancy__modifier_reentrancy",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 10.52,
+ "tokens": 1765,
+ "findings": [
+  {
+   "title": "Reentrancy leading to stack overflow",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "airDrop"
+   ]
+  },
+  {
+   "title": "Denial of Service via Reentrancy",
+   "severity": "High",
+   "category": "Denial of Service",
+   "affected_functions": [
+    "airDrop"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy"
+ ],
+ "false_categories": [],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "airDrop"
+ ]
+}

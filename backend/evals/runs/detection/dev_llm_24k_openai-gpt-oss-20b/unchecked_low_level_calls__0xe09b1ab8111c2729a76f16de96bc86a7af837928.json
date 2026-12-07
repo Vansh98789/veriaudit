@@ -1,0 +1,18 @@
+{
+ "id": "unchecked_low_level_calls__0xe09b1ab8111c2729a76f16de96bc86a7af837928",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 42.1,
+ "tokens": 8363,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "wager"
+ ]
+}

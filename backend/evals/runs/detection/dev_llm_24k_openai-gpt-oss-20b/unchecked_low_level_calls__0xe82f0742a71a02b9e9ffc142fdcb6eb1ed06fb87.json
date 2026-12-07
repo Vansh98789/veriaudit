@@ -1,0 +1,49 @@
+{
+ "id": "unchecked_low_level_calls__0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 11.25,
+ "tokens": 1643,
+ "findings": [
+  {
+   "title": "Hardcoded Owner Override",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Reentrancy in GetFreebie",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "GetFreebie"
+   ]
+  },
+  {
+   "title": "Unrestricted External Call in Command",
+   "severity": "Medium",
+   "category": "External Call",
+   "affected_functions": [
+    "Command"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "access_control",
+  "reentrancy"
+ ],
+ "false_categories": [
+  "access_control",
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 0,
+ "label_functions": [
+  "Command"
+ ]
+}

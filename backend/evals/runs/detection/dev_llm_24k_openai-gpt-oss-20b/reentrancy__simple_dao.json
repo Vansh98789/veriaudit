@@ -1,0 +1,29 @@
+{
+ "id": "reentrancy__simple_dao",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 16.21,
+ "tokens": 1308,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in withdraw",
+   "severity": "Critical",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "withdraw"
+ ]
+}

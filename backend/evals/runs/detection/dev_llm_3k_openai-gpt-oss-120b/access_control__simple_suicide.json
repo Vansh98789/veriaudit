@@ -1,0 +1,36 @@
+{
+ "id": "access_control__simple_suicide",
+ "category": "access_control",
+ "error": null,
+ "latency_s": 2.69,
+ "tokens": 1756,
+ "findings": [
+  {
+   "title": "Unauthorized Selfdestruct",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "sudicideAnyone"
+   ]
+  },
+  {
+   "title": "Outdated Compiler Version and Missing Visibility Specifiers",
+   "severity": "Info",
+   "category": "Best Practices",
+   "affected_functions": [
+    "sudicideAnyone"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "sudicideAnyone"
+ ]
+}

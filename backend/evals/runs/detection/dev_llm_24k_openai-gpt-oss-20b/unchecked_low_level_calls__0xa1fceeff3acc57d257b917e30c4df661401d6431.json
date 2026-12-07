@@ -1,0 +1,27 @@
+{
+ "id": "unchecked_low_level_calls__0xa1fceeff3acc57d257b917e30c4df661401d6431",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 9.36,
+ "tokens": 1589,
+ "findings": [
+  {
+   "title": "Unchecked low\u2011level call in transfer function",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "transfer"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 1,
+ "label_functions": [
+  "transfer"
+ ]
+}

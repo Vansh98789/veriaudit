@@ -1,0 +1,29 @@
+{
+ "id": "access_control__proxy",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 0.93,
+ "tokens": 1191,
+ "findings": [
+  {
+   "title": "Unrestricted Delegatecall",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "forward"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "forward"
+ ]
+}

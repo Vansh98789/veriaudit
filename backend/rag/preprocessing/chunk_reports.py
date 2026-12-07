@@ -1,9 +1,26 @@
+import hashlib
 import json
 from pathlib import Path
 
 INPUT_FILE = Path("rag/data/processed/normalized_reports.jsonl")
 
 OUTPUT_FILE = Path("rag/data/processed/chunks.jsonl")
+
+
+def make_chunk_id(report, text):
+    """Globally unique id: source:contest:issue_id[:content-hash].
+
+    The old id (`source_issue_id`) collided across contests, so the
+    `ON CONFLICT (chunk_id) DO NOTHING` insert silently dropped ~94% of rows.
+    A short content hash is appended only when issue_id is missing/ambiguous.
+    """
+    source = report.get("source") or "unknown"
+    contest = report.get("contest") or "unknown"
+    issue_id = report.get("issue_id") or ""
+    base = f"{source}:{contest}:{issue_id}"
+    if not issue_id:
+        base += ":" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+    return base
 
 
 def build_chunk(report):
@@ -30,9 +47,7 @@ Recommendation:
 """.strip()
 
     return {
-        "chunk_id": (
-            f"{report.get('source', 'unknown')}_{report.get('issue_id', '0')}"
-        ),
+        "chunk_id": make_chunk_id(report, text),
         "text": text,
         "metadata": {
             "source": report.get("source"),

@@ -1,0 +1,18 @@
+{
+ "id": "access_control__wallet_02_refund_nosub",
+ "category": "access_control",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 1.8,
+ "tokens": 1240,
+ "findings": [],
+ "detected": false,
+ "localized": false,
+ "predicted": [],
+ "false_categories": [],
+ "n_findings": 0,
+ "n_unmapped": 0,
+ "label_functions": [
+  "refund"
+ ]
+}

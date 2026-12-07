@@ -1,0 +1,36 @@
+{
+ "id": "arithmetic__overflow_single_tx",
+ "category": "arithmetic",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 9.14,
+ "tokens": 1350,
+ "findings": [
+  {
+   "title": "Unchecked Arithmetic on Public State Variable",
+   "severity": "High",
+   "category": "Arithmetic",
+   "affected_functions": [
+    "overflowaddtostate",
+    "overflowmultostate",
+    "underflowtostate"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "arithmetic"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "overflowaddtostate",
+  "overflowlocalonly",
+  "overflowmulocalonly",
+  "overflowmultostate",
+  "underflowlocalonly",
+  "underflowtostate"
+ ]
+}

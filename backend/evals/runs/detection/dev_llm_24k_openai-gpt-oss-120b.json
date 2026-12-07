@@ -1,0 +1,20 @@
+{
+ "split": "dev",
+ "config": "llm_24k",
+ "model": "openai/gpt-oss-120b",
+ "max_code_chars": 24000,
+ "timestamp": "2026-12-07T05:40:48.203628+00:00",
+ "n": 74,
+ "scored": 0,
+ "errors": 74,
+ "recall": 0,
+ "localization": 0,
+ "localization_given_detected": 0,
+ "precision_lower_bound": 0,
+ "unmapped_finding_rate": 0.0,
+ "avg_findings": 0,
+ "avg_tokens": 0,
+ "p50_latency_s": 0,
+ "recall_by_category": {},
+ "false_category_counts": {}
+}

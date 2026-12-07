@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/evals/requirements.txt
+      - name: Install eval/test dependencies (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r evals/requirements.txt
+      - name: Lint
+        run: ruff check evals tests src/config/llm.py src/security.py src/services/guardrails.py src/observability src/routes/feedback.py rag/pipeline/lexical.py rag/pipeline/similarity.py rag/pipeline/query.py
+      - name: Unit tests
+        run: pytest -q
+
+  eval-gate:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/evals/requirements.txt
+      - name: Install eval dependencies (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r evals/requirements.txt
+      # Corpus embeddings take a while on CPU; they only change when the corpus
+      # or the document view code changes.
+      - name: Cache embeddings and model
+        uses: actions/cache@v4
+        with:
+          path: |
+            backend/evals/.cache
+            ~/.cache/huggingface
+          key: emb-${{ hashFiles('backend/rag/data/processed/chunks.jsonl', 'backend/rag/pipeline/query.py', 'backend/evals/index.py') }}
+      - name: Eval gate (retrieval, safety, feedback regressions)
+        run: python -m evals.ci_gate

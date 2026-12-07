@@ -1,3 +1,4 @@
+from src.observability.tracing import current_trace_id, span
 from src.services.ast_service import parse_contract
 from src.services.feature_extractor import extract_features
 from src.services.slither_service import run_slither
@@ -9,13 +10,17 @@ from rag.pipeline.rag_pipeline import rag_pipeline
 
 def run_full_audit(code: str):
 
-    ast_data = parse_contract(code)
+    with span("ast.parse"):
+        ast_data = parse_contract(code)
 
-    features = extract_features(ast_data)
+    with span("features.extract"):
+        features = extract_features(ast_data)
 
-    slither_findings = run_slither(code)
+    with span("slither"):
+        slither_findings = run_slither(code)
 
-    mythril_findings = run_mythril(code)
+    with span("mythril"):
+        mythril_findings = run_mythril(code)
 
     analysis_bundle = {
         "ast": ast_data,
@@ -24,12 +29,15 @@ def run_full_audit(code: str):
         "mythril": mythril_findings,
     }
 
-    audit_report = analyze_with_llm(code, analysis_bundle)
+    with span("llm.audit"):
+        audit_report = analyze_with_llm(code, analysis_bundle)
 
-    rag_result = rag_pipeline(audit_report)
+    with span("rag", findings=len(audit_report.get("findings", []))):
+        rag_result = rag_pipeline(audit_report)
 
     return {
         "success": True,
+        "trace_id": current_trace_id(),
         "report": audit_report,
         "rag_analysis": rag_result,
     }

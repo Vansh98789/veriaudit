@@ -1,0 +1,40 @@
+{
+ "id": "unchecked_low_level_calls__0x4051334adc52057aca763453820cb0e045076ef3",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 24.89,
+ "tokens": 1376,
+ "findings": [
+  {
+   "title": "Unchecked Low-Level Call",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "transfer"
+   ]
+  },
+  {
+   "title": "Missing Access Control",
+   "severity": "High",
+   "category": "Access Control",
+   "affected_functions": [
+    "transfer"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "access_control",
+  "unchecked_low_level_calls"
+ ],
+ "false_categories": [
+  "access_control"
+ ],
+ "n_findings": 2,
+ "n_unmapped": 0,
+ "label_functions": [
+  "transfer"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "reentrancy__reentrancy_cross_function",
+ "category": "reentrancy",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 5.22,
+ "tokens": 1505,
+ "findings": [
+  {
+   "title": "Reentrancy Vulnerability in withdrawBalance",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdrawBalance"
+   ]
+  }
+ ],
+ "detected": true,
+ "localized": true,
+ "predicted": [
+  "reentrancy"
+ ],
+ "false_categories": [],
+ "n_findings": 1,
+ "n_unmapped": 0,
+ "label_functions": [
+  "withdrawBalance"
+ ]
+}

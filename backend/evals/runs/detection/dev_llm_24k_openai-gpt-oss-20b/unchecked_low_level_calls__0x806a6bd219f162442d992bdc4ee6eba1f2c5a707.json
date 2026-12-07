@@ -1,0 +1,47 @@
+{
+ "id": "unchecked_low_level_calls__0x806a6bd219f162442d992bdc4ee6eba1f2c5a707",
+ "category": "unchecked_low_level_calls",
+ "error": null,
+ "parse_error": false,
+ "latency_s": 33.37,
+ "tokens": 1589,
+ "findings": [
+  {
+   "title": "Reentrancy in GetPie",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "GetPie"
+   ]
+  },
+  {
+   "title": "Reentrancy in withdraw",
+   "severity": "High",
+   "category": "Reentrancy",
+   "affected_functions": [
+    "withdraw"
+   ]
+  },
+  {
+   "title": "Unsafe external call in Command",
+   "severity": "High",
+   "category": "External Call",
+   "affected_functions": [
+    "Command"
+   ]
+  }
+ ],
+ "detected": false,
+ "localized": false,
+ "predicted": [
+  "reentrancy"
+ ],
+ "false_categories": [
+  "reentrancy"
+ ],
+ "n_findings": 3,
+ "n_unmapped": 1,
+ "label_functions": [
+  "Command"
+ ]
+}
