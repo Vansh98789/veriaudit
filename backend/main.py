@@ -1,4 +1,5 @@
 import os
+import time
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -8,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 load_dotenv()
 
+from src.config.database import get_connection  # noqa: E402
 from src.observability import langfuse_export  # noqa: E402
 from src.observability.tracing import end_trace, start_trace  # noqa: E402
 from src.routes.audit import router as audit_router  # noqa: E402
@@ -70,6 +72,28 @@ async def source_rejected(_: Request, exc: SourceRejected):
 @app.get("/health")
 def health():
     return {"ok": True}
+
+
+@app.get("/health/db")
+def health_db():
+    """Uptime-monitor target: reads one random finding so the database stays warm.
+
+    /health stays DB-free so Render's health check does not restart the API
+    during a short database blip.
+    """
+    started = time.perf_counter()
+    try:
+        with get_connection() as conn:
+            row = conn.execute(
+                """
+                SELECT id FROM audit_findings
+                WHERE id >= (SELECT floor(random() * (max(id) - min(id) + 1)) + min(id) FROM audit_findings)
+                ORDER BY id LIMIT 1
+                """
+            ).fetchone()
+    except Exception:
+        return JSONResponse(status_code=503, content={"ok": False, "db": "unavailable"})
+    return {"ok": True, "db": "up", "sampled": row is not None, "ms": round((time.perf_counter() - started) * 1000)}
 
 
 app.include_router(audit_router)

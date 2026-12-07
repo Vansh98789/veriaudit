@@ -1,0 +1,81 @@
+# Render Blueprint: Postgres (pgvector) + FastAPI backend (Docker) + Vite static frontend.
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repo.
+#
+# After the first deploy:
+#   1. Set the sync:false values prompted by Render (GROQ_API_KEY, etc.).
+#   2. Copy the backend's public URL (https://veriaudit-api.onrender.com) into the
+#      frontend's VITE_API_URL, and the frontend's URL into the backend's
+#      VERIAUDIT_CORS_ORIGINS. Then redeploy the frontend (Vite bakes the URL at build time).
+#   3. Apply backend/db/schema.sql and load the findings, from the backend service Shell:
+#        psql "$DATABASE_URL" -f db/schema.sql
+#        python rag/embeddings/embed_and_store.py
+#
+# The backend image bundles torch + sentence-transformers, so it needs at least the
+# "standard" plan (2 GB RAM). The "starter" plan (512 MB) will run out of memory.
+
+databases:
+  - name: veriaudit-db
+    databaseName: veriaudit
+    user: veriaudit
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: veriaudit-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veriaudit-db
+          property: connectionString
+      - key: VERIAUDIT_ENV
+        value: production
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_MAX_COMPLETION_TOKENS
+        value: "8192"
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
+      - key: VERIAUDIT_RATE_LIMIT_PER_MIN
+        value: "10"
+      - key: VERIAUDIT_RATE_LIMIT_DEFAULT_PER_MIN
+        value: "60"
+      # Frontend public URL, e.g. https://veriaudit-web.onrender.com (no trailing slash).
+      - key: VERIAUDIT_CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: veriaudit-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --no-audit --no-fund && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Backend public URL, e.g. https://veriaudit-api.onrender.com
+      - key: VITE_API_URL
+        sync: false

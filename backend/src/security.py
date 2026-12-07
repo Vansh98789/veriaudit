@@ -23,7 +23,7 @@ from collections import defaultdict, deque
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-PUBLIC_PATHS = {"/health", "/docs", "/redoc", "/openapi.json"}
+PUBLIC_PATHS = {"/health", "/health/db", "/docs", "/redoc", "/openapi.json"}
 EXPENSIVE_PATHS = {"/audit", "/llm-analysis", "/fix-code", "/poc", "/version"}
 
 
